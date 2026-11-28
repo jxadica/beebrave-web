@@ -108,6 +108,8 @@ export interface Stat {
   label: L;
 }
 
+export type StatsPage = "home" | "about" | "by-youth";
+
 export interface SiteSettings {
   email: string;
   phone: string;
@@ -116,8 +118,8 @@ export interface SiteSettings {
   address?: L | null;
   socials: { linkedin?: string; instagram?: string; whatsapp?: string; facebook?: string };
   dashboardUrl: string;
-  /** All impact numbers live here; each page picks the keys it shows. */
-  stats: Stat[];
+  /** Impact numbers per page, exactly as the old site showed them (editable in admin). */
+  stats: Record<StatsPage, Stat[]>;
 }
 
 export interface LegalPage {

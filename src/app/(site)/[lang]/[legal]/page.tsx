@@ -5,6 +5,7 @@ import { getLang } from "@/lib/lang";
 import { t } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { getLegalPage } from "@/lib/content";
+import { RichText } from "@/components/RichText";
 
 const LEGAL = ["mexfilik-siyaseti", "istifade-sertleri", "kuki-siyaseti"];
 
@@ -31,9 +32,7 @@ async function LegalBody({ params }: PageProps<"/[lang]/[legal]">) {
   return (
     <article className="container-bb max-w-3xl py-12 md:py-20">
       <h1 className="text-3xl sm:text-4xl">{t(p.title, lang)}</h1>
-      <div className="mt-8 space-y-4 leading-relaxed text-slate-700">
-        {body ? body.split(/\n{2,}/).map((para, i) => <p key={i} className="whitespace-pre-line">{para}</p>) : <p className="text-slate-400">—</p>}
-      </div>
+      <RichText text={body || "—"} className="mt-8" />
     </article>
   );
 }

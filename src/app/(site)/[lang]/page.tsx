@@ -22,7 +22,7 @@ export default async function HomePage() {
   const [programs, reviews, experts, settings, faqs, events] = await Promise.all([
     getPrograms(), getReviews("home"), getFeaturedExperts(), getSettings(), getFaqs("home"), getEventsSplit(),
   ]);
-  const stats = settings.stats.filter((s) => ["participants", "programs", "projects"].includes(s.key));
+  const stats = settings.stats["home"] ?? [];
 
   return (
     <>

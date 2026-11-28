@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const lang = await getLang();
   const [settings, team, faqs] = await Promise.all([getSettings(), getTeam(), getFaqs("about")]);
-  const stats = settings.stats.filter((s) => ["participants", "projects", "mentors"].includes(s.key));
+  const stats = settings.stats["about"] ?? [];
   return (
     <>
       <PageHero

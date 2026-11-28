@@ -1,0 +1,6 @@
+Extract beebrave-uploads.zip (from your Downloads folder) here, so you get:
+  public/wp-content/uploads/2026/03/bebrave-logo.svg
+  public/wp-content/uploads/2026/05/...
+  public/wp-content/uploads/beebrave-qr/...
+These keep every old image URL from the WordPress site working.
+Do NOT copy wp-content/uploads/forminator/ — it contains applicants' CVs.

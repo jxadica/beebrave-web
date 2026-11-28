@@ -21,7 +21,7 @@ export default async function ByYouthPage() {
   const [settings, reviews, gallery, faqs, stories] = await Promise.all([
     getSettings(), getReviews("by-youth"), getGallery("by-youth"), getFaqs("by-youth"), getStories(),
   ]);
-  const stats = settings.stats.filter((s) => ["participants", "projects", "success", "programs"].includes(s.key));
+  const stats = settings.stats["by-youth"] ?? [];
   return (
     <>
       <PageHero

@@ -40,7 +40,10 @@ export async function getSettings(): Promise<SiteSettings> {
   if (!db) return seed.settingsSeed;
   const rows = await db.select().from(s.settings);
   const map = Object.fromEntries(rows.map((r) => [r.key, r.value]));
-  return { ...seed.settingsSeed, ...(map.site as Partial<SiteSettings> | undefined) };
+  const site = (map.site ?? {}) as Partial<SiteSettings>;
+  // Older rows stored stats as a flat array; per-page stats replaced that.
+  if (Array.isArray(site.stats)) delete site.stats;
+  return { ...seed.settingsSeed, ...site, stats: { ...seed.settingsSeed.stats, ...site.stats } };
 }
 
 // ---------------------------------------------------------------- experts

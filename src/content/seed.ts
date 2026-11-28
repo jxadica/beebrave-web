@@ -4,7 +4,7 @@
  * DATABASE_URL is set (local design work).
  */
 import type {
-  Expert, Review, Program, EventItem, Story, TeamMember, Partner, GalleryImage, Faq, SiteSettings, LegalPage,
+  Expert, Review, Program, EventItem, Story, TeamMember, Partner, GalleryImage, Faq, SiteSettings,
 } from "@/lib/types";
 
 const U = "/wp-content/uploads";
@@ -21,15 +21,25 @@ export const settingsSeed: SiteSettings = {
     facebook: "https://www.facebook.com/968814189644788",
   },
   dashboardUrl: "https://dashboard.beebrave.org/",
-  // NOTE: the old site showed different numbers for the same thing on different
-  // pages (projects: 15+ / 20+ / 30+ / 50+). One value per key now — confirm in admin.
-  stats: [
-    { key: "participants", value: "200+", label: { az: "Dəstəklənən gənc iştirakçı", en: "Young participants supported" } },
-    { key: "programs", value: "60+", label: { az: "Keçirilmiş təlim və mentorluq proqramı", en: "Training & mentorship programs held" } },
-    { key: "projects", value: "20+", label: { az: "Yerli və beynəlxalq layihə təşəbbüsü", en: "Local & international project initiatives" } },
-    { key: "mentors", value: "13+", label: { az: "Mentor", en: "Mentors" } },
-    { key: "success", value: "92%", label: { az: "Uğur göstəricisi", en: "Success rate" } },
-  ],
+  // Numbers as shown on each page of the old site (no verified totals yet).
+  stats: {
+    home: [
+      { key: "participants", value: "200+", label: { az: "Dəstəklənən gənc iştirakçı", en: "Young participants supported" } },
+      { key: "programs", value: "60+", label: { az: "Keçirilmiş təlim və mentorluq proqramı", en: "Training & mentorship programs held" } },
+      { key: "projects", value: "15+", label: { az: "Yerli və beynəlxalq layihə təşəbbüsü", en: "Local & international project initiatives" } },
+    ],
+    about: [
+      { key: "participants", value: "200+", label: { az: "İştirakçı", en: "Participants" } },
+      { key: "projects", value: "20+", label: { az: "Uğurlu layihə", en: "Successful projects" } },
+      { key: "mentors", value: "13+", label: { az: "Mentor", en: "Mentors" } },
+    ],
+    "by-youth": [
+      { key: "participants", value: "200+", label: { az: "Aktiv iştirakçı", en: "Active participants" } },
+      { key: "projects", value: "50+", label: { az: "Tamamlanmış layihə", en: "Completed projects" } },
+      { key: "success", value: "92%", label: { az: "Uğur göstəricisi", en: "Success rate" } },
+      { key: "international", value: "20+", label: { az: "Beynəlxalq layihə təşəbbüsü", en: "International project initiatives" } },
+    ],
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -336,9 +346,4 @@ export const faqsSeed: Faq[] = [
     "How does Be Brave choose partners?", "We prefer local and international organizations that genuinely contribute to youth development, act responsibly and transparently, and respect the principles of non-formal education."),
 ];
 
-// Legal page bodies are copied over manually in the admin (Settings → Legal pages).
-export const legalSeed: LegalPage[] = [
-  { slug: "mexfilik-siyaseti", title: { az: "Məxfilik Siyasəti", en: "Privacy Policy" }, body: { az: "", en: "" } },
-  { slug: "istifade-sertleri", title: { az: "İstifadə Şərtləri", en: "Terms of Use" }, body: { az: "", en: "" } },
-  { slug: "kuki-siyaseti", title: { az: "Kuki Siyasəti", en: "Cookie Policy" }, body: { az: "", en: "" } },
-];
+export { legalPages as legalSeed } from "./legal";
