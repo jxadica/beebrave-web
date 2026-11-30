@@ -13,7 +13,7 @@ export function LangSwitch({ lang }: { lang: Locale }) {
     <Link
       href={target}
       hrefLang={lang === "az" ? "en" : "az"}
-      className="grid h-11 min-w-11 place-items-center rounded-lg border border-slate-200 px-3 text-sm font-bold"
+      className="grid h-10 min-w-10 place-items-center rounded-full bg-slate-100 px-3 text-[13px] font-bold transition-colors hover:bg-slate-200"
       aria-label={lang === "az" ? "English" : "Azərbaycan dili"}
     >
       {lang === "az" ? "EN" : "AZ"}

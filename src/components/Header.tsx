@@ -5,6 +5,7 @@ import { getSettings } from "@/lib/content";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { LangSwitch } from "./LangSwitch";
+import { NavLinks } from "./NavLinks";
 
 export async function Header() {
   const lang = await getLang();
@@ -18,26 +19,29 @@ export async function Header() {
     { href: href("/events", lang), label: t(ui.nav.events, lang) },
   ];
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-      <div className="container-bb flex h-[72px] items-center justify-between gap-4">
+    // Floating glass pill; the page shows through the gutters around it.
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
+      <div className="relative isolate mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 pl-4 pr-2 sm:pl-6">
+        {/* blur lives on its own layer: backdrop-filter on the parent would trap the fixed mobile menu */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 rounded-full bg-white/85 shadow-[0_10px_30px_-14px_rgb(15_23_42/.35)] ring-1 ring-ink/5 backdrop-blur-xl" />
         <Link href={href("/", lang)} aria-label="Be Brave — home" className="shrink-0">
-          <Logo />
+          <Logo className="h-9!" />
         </Link>
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-6">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="text-[13px] font-bold uppercase tracking-wide text-ink hover:text-brand-dark">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <NavLinks links={links} />
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <LangSwitch lang={lang} />
-          <a href={settings.dashboardUrl} className="btn-light hidden px-4 py-2.5 sm:inline-flex">{t(ui.nav.login, lang)}</a>
-          <Link href={href("/join-us", lang)} className="btn-dark hidden px-4 py-2.5 sm:inline-flex">{t(ui.nav.apply, lang)}</Link>
+          <a href={settings.dashboardUrl} className="hidden h-10 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-100 sm:inline-flex">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+            {t(ui.nav.login, lang)}
+          </a>
+          <Link href={href("/join-us", lang)} className="group hidden h-11 items-center gap-2 rounded-full bg-brand pl-4 pr-1.5 text-[13px] font-bold text-ink transition-colors hover:bg-brand-dark sm:inline-flex">
+            {t(ui.nav.apply, lang)}
+            <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-ink text-brand transition-transform duration-300 group-hover:rotate-45">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </span>
+          </Link>
           <MobileMenu
             links={links}
             login={{ href: settings.dashboardUrl, label: t(ui.nav.login, lang) }}

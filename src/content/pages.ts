@@ -78,8 +78,6 @@ export const home = {
     image: "/wp-content/uploads/2026/03/contact-bebrave.webp",
   },
   // ---- Home v2 extras
-  /** Text running around the spinning hero badge */
-  badge: { az: "Cəsarətli ol • Hərəkətə keç • ", en: "Be brave • Take action • " },
   /** Scrolling ticker under the hero */
   marquee: [
     { az: "Qeyri-formal təhsil", en: "Non-formal education" },
