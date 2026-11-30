@@ -4,12 +4,13 @@ import type { ReactNode } from "react";
 import { getLang } from "@/lib/lang";
 import { href, t, ui, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
-import { home, formCopy } from "@/content/pages";
+import { home } from "@/content/pages";
 import { getFaqs, getFeaturedExperts, getPrograms, getReviews, getSettings, getEventsSplit } from "@/lib/content";
 import type { Expert, Program } from "@/lib/types";
 import { JsonLd, faqJsonLd } from "@/components/sections";
 import { Img } from "@/components/Img";
-import { ContactForm } from "@/components/forms";
+import { ApplicationForm } from "@/components/forms";
+import { applicationFormProps } from "@/lib/application-form";
 import { EventCard } from "@/components/EventCard";
 import { Spotlight } from "@/components/home/Spotlight";
 import { CountUp } from "@/components/home/CountUp";
@@ -106,38 +107,20 @@ export default async function HomePage() {
         </Spotlight>
       </section>
 
-      {/* ============================================================ MARQUEE */}
-      <div className="overflow-hidden py-8">
-        <div className="marquee -mx-4 -rotate-2 bg-brand py-4 shadow-[0_20px_40px_-20px_rgb(249_160_27/.7)]">
-          <div className="marquee-track flex w-max">
-            {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0 items-center">
-                {home.marquee.map((w) => (
-                  <li key={w.az} className="flex items-center whitespace-nowrap text-lg font-extrabold uppercase tracking-tight text-ink md:text-2xl">
-                    <span className="px-6">{t(w, lang)}</span>
-                    <span aria-hidden="true" className="h-4 w-4 bg-ink petal-br md:h-5 md:w-5" />
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* ============================================================ STORY */}
       <section className="section relative overflow-hidden pt-10 md:pt-14">
         <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/2 bg-dots mask-fade-b" />
-        <div className="container-bb relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <div className="reveal relative order-2 mx-auto w-full max-w-[540px] lg:order-1">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] rounded-tl-none">
+        <div className="container-bb relative grid items-center gap-14 lg:grid-cols-2 lg:items-stretch lg:gap-20">
+          <div className="reveal relative order-2 mx-auto w-full max-w-[540px] lg:order-1 lg:h-full">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] rounded-tl-none lg:aspect-auto lg:h-full lg:min-h-[380px]">
               <Img src={home.story.image} alt="" fill sizes="(min-width:1024px) 540px, 90vw" className="object-cover" />
             </div>
-            <div className="absolute -bottom-8 -right-4 aspect-square w-[45%] overflow-hidden border-[6px] border-white bg-cream shadow-2xl petal-tl sm:-right-10">
+            <div className="absolute -bottom-8 -right-4 aspect-square w-[42%] max-w-[200px] overflow-hidden border-[6px] border-white bg-cream shadow-2xl petal-tl sm:-right-10">
               <Img src="/wp-content/uploads/2026/05/image-5.webp" alt="" fill sizes="240px" className="object-cover" />
             </div>
             <div aria-hidden="true" className="absolute -left-5 -top-5 h-20 w-20 bg-brand petal-br" />
           </div>
-          <div className="reveal order-1 lg:order-2">
+          <div className="reveal order-1 lg:order-2 lg:self-center lg:py-6">
             <Kicker>{t(home.story.eyebrow, lang)}</Kicker>
             <h2 className="mt-5 text-[1.75rem] font-extrabold leading-tight md:text-4xl">
               <span className="mark-brand">{t(home.story.title, lang)}</span>
@@ -165,14 +148,14 @@ export default async function HomePage() {
             </h2>
             <p className="lead">{t(home.projects.lead, lang)}</p>
           </div>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:auto-rows-[250px] lg:grid-cols-3">
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:auto-rows-[200px] lg:grid-cols-3">
             {homePrograms.map((p, i) => (
               <li key={p.slug} className={`reveal ${i === 0 ? "sm:col-span-2 lg:row-span-2" : ""}`}>
                 <ProjectTile p={p} lang={lang} big={i === 0} index={i} to={href("/for-youth", lang)} />
               </li>
             ))}
             <li className="reveal">
-              <Link href={href("/for-youth", lang)} className="group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[28px] bg-brand p-7 text-ink">
+              <Link href={href("/for-youth", lang)} className="group relative flex h-full min-h-[180px] flex-col justify-between overflow-hidden rounded-[28px] bg-brand p-6 text-ink">
                 <div aria-hidden="true" className="absolute -bottom-10 -right-10 h-40 w-40 bg-ink/10 transition-transform duration-500 petal-tl group-hover:scale-125" />
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-ink text-brand transition-transform duration-300 group-hover:rotate-45"><Arrow /></span>
                 <div className="relative">
@@ -402,12 +385,9 @@ export default async function HomePage() {
                   <span aria-hidden="true" className="grid grid-cols-2 gap-0.5">
                     <span className="h-3 w-3 bg-brand petal-br" /><span className="h-3 w-3 bg-ink petal-bl" /><span className="h-3 w-3 bg-ink petal-tr" /><span className="h-3 w-3 bg-brand petal-tl" />
                   </span>
-                  <p className="text-sm font-bold">{lang === "az" ? "Mesajını yaz" : "Write to us"}</p>
+                  <p className="text-sm font-bold">{t(ui.nav.apply, lang)}</p>
                 </div>
-                <ContactForm labels={{
-                  name: t(formCopy.name, lang), email: t(formCopy.email, lang), message: t(formCopy.message, lang),
-                  submit: t(formCopy.submit, lang), sending: t(formCopy.sending, lang), success: t(formCopy.contactSuccess, lang), error: t(formCopy.error, lang),
-                }} />
+                <ApplicationForm {...applicationFormProps(lang)} compact />
               </div>
             </div>
           </div>
@@ -422,7 +402,7 @@ export default async function HomePage() {
 // ---------------------------------------------------------------- home-only cards
 function ProjectTile({ p, lang, big, index, to }: { p: Program; lang: Locale; big: boolean; index: number; to: string }) {
   return (
-    <Link href={to} className={`group relative block h-full overflow-hidden rounded-[28px] bg-ink ${big ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto" : "aspect-[4/3] lg:aspect-auto"}`}>
+    <Link href={to} className={`group relative block h-full overflow-hidden rounded-[28px] bg-ink ${big ? "aspect-[16/10] sm:aspect-[2/1] lg:aspect-auto" : "aspect-[16/10] lg:aspect-auto"}`}>
       <Img src={p.image} alt="" fill sizes={big ? "(min-width:1024px) 840px, 100vw" : "(min-width:1024px) 420px, (min-width:640px) 50vw, 100vw"}
         className="object-cover transition-transform duration-700 group-hover:scale-110" fallbackLabel={t(p.title, lang)} />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
@@ -448,7 +428,7 @@ function ProjectTile({ p, lang, big, index, to }: { p: Program; lang: Locale; bi
 function ExpertPortrait({ e, lang }: { e: Expert; lang: Locale }) {
   return (
     <Link href={href(`/experts/${e.slug}`, lang)} className="group relative flex h-full flex-col rounded-[28px] bg-white p-2.5 ring-1 ring-slate-200 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgb(15_23_42/.35)] hover:ring-ink">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-slate-100">
+      <div className="relative aspect-[5/4] overflow-hidden rounded-[22px] bg-slate-100">
         <Img src={e.photo} alt="" fill sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw"
           className="object-cover object-top transition-transform duration-700 group-hover:scale-105" fallbackLabel={e.name} />
         {e.code && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold tracking-wide text-ink backdrop-blur">{e.code}</span>}

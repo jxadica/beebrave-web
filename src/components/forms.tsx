@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useId, useState } from "react";
 import { submitApplication, submitContact, type FormState } from "@/app/actions";
 
 type Opt = { value: string; label: string };
@@ -25,57 +25,101 @@ function Status({ state, success, error }: { state: FormState; success: string; 
   );
 }
 
+/** Country calling codes for the phone field: Azerbaijan first, then neighbours and common study/diaspora countries. */
+const COUNTRY_CODES = [
+  ["AZ", "+994"], ["TR", "+90"], ["GE", "+995"], ["RU", "+7"], ["KZ", "+7"], ["UZ", "+998"], ["UA", "+380"],
+  ["DE", "+49"], ["GB", "+44"], ["FR", "+33"], ["IT", "+39"], ["PL", "+48"], ["NL", "+31"], ["HU", "+36"],
+  ["AE", "+971"], ["US", "+1"], ["CA", "+1"],
+] as const;
+
+const MOTIVATION_MAX = 300;
+
+export type ApplicationLabels = Record<
+  "name" | "namePh" | "email" | "emailPh" | "phone" | "phonePh" | "countryCode" | "program" | "category" | "cv" | "cvHint"
+  | "motivation" | "choose" | "submit" | "sending" | "success" | "error",
+  string
+>;
+
 export function ApplicationForm({
-  labels, programs, categories,
+  labels, programs, categories, compact = false,
 }: {
-  labels: Record<"name" | "email" | "phone" | "program" | "category" | "cv" | "motivation" | "choose" | "submit" | "sending" | "success" | "error", string>;
+  labels: ApplicationLabels;
   programs: Opt[];
   categories: Opt[];
+  /** Tighter spacing for the homepage card. */
+  compact?: boolean;
 }) {
   const [state, action, pending] = useActionState(submitApplication, null);
-  if (state?.ok) return <Status state={state} success={labels.success} error={labels.error} />;
   const v = state?.fields ?? {};
+  const [code, setCode] = useState(v.phoneCode ?? "AZ");
+  const [number, setNumber] = useState(v.phoneNumber ?? "");
+  const [motivation, setMotivation] = useState(v.motivation ?? "");
+  const id = useId();
+  if (state?.ok) return <Status state={state} success={labels.success} error={labels.error} />;
+  const dial = COUNTRY_CODES.find((c) => c[0] === code)?.[1] ?? "+994";
+  const f = (name: string) => `${id}-${name}`;
   return (
-    <form action={action} className="relative grid gap-5 sm:grid-cols-2" noValidate={false}>
+    <form action={action} className={`relative grid grid-cols-1 sm:grid-cols-2 ${compact ? "gap-4" : "gap-5"}`}>
       <Honeypot />
       <div className="sm:col-span-2">
-        <label className={labelCls} htmlFor="ap-name">{labels.name} *</label>
-        <input id="ap-name" name="name" required autoComplete="name" defaultValue={v.name} className={input} />
+        <label className={labelCls} htmlFor={f("name")}>{labels.name} *</label>
+        <input id={f("name")} name="name" required autoComplete="name" placeholder={labels.namePh} defaultValue={v.name} className={input} />
+      </div>
+      <div className="sm:col-span-2">
+        <label className={labelCls} htmlFor={f("email")}>{labels.email} *</label>
+        <input id={f("email")} name="email" type="email" required autoComplete="email" placeholder={labels.emailPh} defaultValue={v.email} className={input} />
+      </div>
+      <div className="sm:col-span-2">
+        <label className={labelCls} htmlFor={f("phone")}>{labels.phone} *</label>
+        <div className="mt-1.5 flex rounded-lg border border-slate-300 bg-white focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30">
+          <select
+            name="phoneCode" aria-label={labels.countryCode} value={code} onChange={(e) => setCode(e.target.value)}
+            className="w-[6.5rem] shrink-0 rounded-l-lg border-r border-slate-200 bg-slate-50 px-3 py-3 text-sm font-semibold text-ink focus:outline-none"
+          >
+            {COUNTRY_CODES.map(([iso, d]) => <option key={iso} value={iso}>{`${iso} ${d}`}</option>)}
+          </select>
+          <input
+            id={f("phone")} name="phoneNumber" type="tel" required autoComplete="tel-national" inputMode="tel"
+            placeholder={labels.phonePh} value={number} onChange={(e) => setNumber(e.target.value)}
+            className="w-0 min-w-0 flex-1 rounded-r-lg bg-transparent px-3 py-3 text-base text-ink placeholder:text-slate-400 focus:outline-none"
+          />
+        </div>
+        {/* what the server stores: "+994 50 123 45 67" */}
+        <input type="hidden" name="phone" value={number.trim() ? `${dial} ${number.trim()}` : ""} />
       </div>
       <div>
-        <label className={labelCls} htmlFor="ap-email">{labels.email} *</label>
-        <input id="ap-email" name="email" type="email" required autoComplete="email" defaultValue={v.email} className={input} />
-      </div>
-      <div>
-        <label className={labelCls} htmlFor="ap-phone">{labels.phone} *</label>
-        <input id="ap-phone" name="phone" type="tel" required autoComplete="tel" placeholder="+994 50 000 00 00" defaultValue={v.phone} className={input} />
-      </div>
-      <div>
-        <label className={labelCls} htmlFor="ap-program">{labels.program} *</label>
-        <select id="ap-program" name="program" required defaultValue={v.program ?? ""} className={input}>
+        <label className={labelCls} htmlFor={f("program")}>{labels.program} *</label>
+        <select id={f("program")} name="program" required defaultValue={v.program ?? ""} className={input}>
           <option value="" disabled>{labels.choose}</option>
           {programs.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       </div>
       <div>
-        <label className={labelCls} htmlFor="ap-category">{labels.category} *</label>
-        <select id="ap-category" name="category" required defaultValue={v.category ?? ""} className={input}>
+        <label className={labelCls} htmlFor={f("category")}>{labels.category} *</label>
+        <select id={f("category")} name="category" required defaultValue={v.category ?? ""} className={input}>
           <option value="" disabled>{labels.choose}</option>
           {categories.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       </div>
       <div className="sm:col-span-2">
-        <label className={labelCls} htmlFor="ap-cv">{labels.cv} *</label>
-        <input id="ap-cv" name="cv" type="file" required accept="application/pdf,.pdf"
-          className={`${input} file:mr-4 file:rounded-md file:border-0 file:bg-brand-soft file:px-3 file:py-1.5 file:font-semibold`} />
+        <label className={labelCls} htmlFor={f("cv")}>{labels.cv} *</label>
+        <input id={f("cv")} name="cv" type="file" required accept="application/pdf,.pdf" aria-describedby={f("cv-hint")}
+          className={`${input} cursor-pointer py-2.5 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white`} />
+        <p id={f("cv-hint")} className="mt-1.5 text-xs text-slate-500">{labels.cvHint}</p>
       </div>
       <div className="sm:col-span-2">
-        <label className={labelCls} htmlFor="ap-motivation">{labels.motivation} *</label>
-        <textarea id="ap-motivation" name="motivation" required minLength={20} maxLength={3000} rows={6} defaultValue={v.motivation} className={input} />
+        <div className="flex items-end justify-between gap-3">
+          <label className={labelCls} htmlFor={f("motivation")}>{labels.motivation} *</label>
+          <span aria-live="polite" className={`text-xs font-semibold tabular-nums ${motivation.length >= MOTIVATION_MAX ? "text-red-700" : "text-slate-500"}`}>
+            {motivation.length} / {MOTIVATION_MAX}
+          </span>
+        </div>
+        <textarea id={f("motivation")} name="motivation" required minLength={20} maxLength={MOTIVATION_MAX} rows={compact ? 3 : 5}
+          value={motivation} onChange={(e) => setMotivation(e.target.value)} className={input} />
       </div>
-      <div className="sm:col-span-2 space-y-4">
+      <div className="space-y-4 sm:col-span-2">
         {state && !state.ok && <Status state={state} success={labels.success} error={labels.error} />}
-        <button type="submit" disabled={pending} className="btn-dark w-full py-4 sm:w-auto disabled:opacity-60">
+        <button type="submit" disabled={pending} className={`btn-dark w-full py-4 disabled:opacity-60 ${compact ? "" : "sm:w-auto"}`}>
           {pending ? labels.sending : labels.submit}
         </button>
       </div>

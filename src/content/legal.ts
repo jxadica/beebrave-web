@@ -15,7 +15,7 @@ export const cookiePolicy: LegalPage = {
   body: {
     az: `${UPDATED_AZ}
 
-Be Brave (BeeBrave Gənclər Təşkilatı) qeyri-kommersiya gənclər təşkilatıdır. Bu siyasət beebrave.org saytında kukilərdən (cookies) və oxşar texnologiyalardan necə istifadə etdiyimizi izah edir.
+Be Brave (BeBrave Gənclər Təşkilatı) qeyri-kommersiya gənclər təşkilatıdır. Bu siyasət beebrave.org saytında kukilərdən (cookies) və oxşar texnologiyalardan necə istifadə etdiyimizi izah edir.
 
 ## Kuki nədir?
 Kuki sayta daxil olduğunuz zaman brauzerinizdə saxlanılan kiçik mətn faylıdır. Kukilər saytın düzgün işləməsinə, sizin seçimlərinizin yadda saxlanmasına və ya saytdan necə istifadə olunduğunu ölçməyə kömək edə bilər.
@@ -43,7 +43,7 @@ Gələcəkdə analitika və ya başqa kukilərdən istifadə etmək qərarına g
 Suallarınız üçün: info@beebrave.org`,
     en: `${UPDATED_EN}
 
-Be Brave (BeeBrave Youth Organization) is a non-profit youth organization. This policy explains how beebrave.org uses cookies and similar technologies.
+Be Brave (BeBrave Youth Organization) is a non-profit youth organization. This policy explains how beebrave.org uses cookies and similar technologies.
 
 ## What is a cookie?
 A cookie is a small text file stored in your browser when you visit a website. Cookies can help a site work properly, remember your choices or measure how the site is used.
@@ -78,7 +78,7 @@ export const privacyPolicy: LegalPage = {
   body: {
     az: `${UPDATED_AZ}
 
-Be Brave (BeeBrave Gənclər Təşkilatı, Bakı, Azərbaycan) gənclərin inkişafı üzrə fəaliyyət göstərən qeyri-kommersiya təşkilatıdır. Biz fərdi məlumatlarınızı Azərbaycan Respublikasının "Fərdi məlumatlar haqqında" Qanununa uyğun olaraq, ehtiyatla və yalnız aşağıda göstərilən məqsədlər üçün emal edirik.
+Be Brave (BeBrave Gənclər Təşkilatı, Bakı, Azərbaycan) gənclərin inkişafı üzrə fəaliyyət göstərən qeyri-kommersiya təşkilatıdır. Biz fərdi məlumatlarınızı Azərbaycan Respublikasının "Fərdi məlumatlar haqqında" Qanununa uyğun olaraq, ehtiyatla və yalnız aşağıda göstərilən məqsədlər üçün emal edirik.
 
 ## Hansı məlumatları toplayırıq?
 Müraciət formu vasitəsilə:
@@ -125,10 +125,10 @@ Proqramlarımız əsasən 18–30 yaşlı gənclər üçündür. 18 yaşından k
 Bu siyasət yenilənə bilər. Son versiya həmişə bu səhifədə yerləşdirilir.
 
 ## Əlaqə
-Be Brave (BeeBrave Gənclər Təşkilatı), Bakı, Azərbaycan — info@beebrave.org`,
+Be Brave (BeBrave Gənclər Təşkilatı), Bakı, Azərbaycan — info@beebrave.org`,
     en: `${UPDATED_EN}
 
-Be Brave (BeeBrave Youth Organization, Baku, Azerbaijan) is a non-profit organization working on youth development. We process your personal data carefully, in line with the Law of the Republic of Azerbaijan "On Personal Data", and only for the purposes described below.
+Be Brave (BeBrave Youth Organization, Baku, Azerbaijan) is a non-profit organization working on youth development. We process your personal data carefully, in line with the Law of the Republic of Azerbaijan "On Personal Data", and only for the purposes described below.
 
 ## What data do we collect?
 Through the application form:
@@ -175,7 +175,7 @@ Our programs are mainly for young people aged 18–30. If you are under 18, plea
 We may update this policy. The latest version is always published on this page.
 
 ## Contact
-Be Brave (BeeBrave Youth Organization), Baku, Azerbaijan — info@beebrave.org`,
+Be Brave (BeBrave Youth Organization), Baku, Azerbaijan — info@beebrave.org`,
   },
 };
 
@@ -188,7 +188,7 @@ export const termsOfUse: LegalPage = {
 Bu şərtlər beebrave.org saytından istifadəni tənzimləyir. Saytdan istifadə etməklə bu şərtlərlə razılaşırsınız.
 
 ## Sayt haqqında
-beebrave.org Be Brave (BeeBrave Gənclər Təşkilatı) tərəfindən idarə olunur və təşkilatımızın proqramları, layihələri, ekspertləri və tədbirləri haqqında məlumat vermək məqsədi daşıyır.
+beebrave.org Be Brave (BeBrave Gənclər Təşkilatı) tərəfindən idarə olunur və təşkilatımızın proqramları, layihələri, ekspertləri və tədbirləri haqqında məlumat vermək məqsədi daşıyır.
 
 ## Məlumatların düzgünlüyü
 Saytdakı məlumatları aktual saxlamağa çalışırıq, lakin proqram tarixləri, şərtlər və digər detallar dəyişə bilər. Hər hansı proqrama qoşulmazdan əvvəl dəqiq məlumatı bizdən dəqiqləşdirin. Müraciət etmək proqrama qəbul olunmağa zəmanət vermir.
@@ -221,7 +221,7 @@ Bu şərtlər Azərbaycan Respublikasının qanunvericiliyi ilə tənzimlənir.
 These terms govern the use of beebrave.org. By using the site, you agree to them.
 
 ## About the site
-beebrave.org is run by Be Brave (BeeBrave Youth Organization) to share information about our programs, projects, experts and events.
+beebrave.org is run by Be Brave (BeBrave Youth Organization) to share information about our programs, projects, experts and events.
 
 ## Accuracy of information
 We try to keep the site up to date, but program dates, conditions and other details may change. Please confirm details with us before joining a program. Applying does not guarantee acceptance.

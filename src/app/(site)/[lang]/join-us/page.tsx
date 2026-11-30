@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import { t } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
-import { joinUs, formCopy } from "@/content/pages";
+import { joinUs } from "@/content/pages";
 import { getReviews } from "@/lib/content";
 import { SectionHeading, FeatureGrid } from "@/components/sections";
 import { ReviewGroups } from "@/components/ReviewGroups";
 import { ApplicationForm } from "@/components/forms";
+import { applicationFormProps } from "@/lib/application-form";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -16,8 +17,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function JoinUsPage() {
   const lang = await getLang();
   const reviews = await getReviews("join-us");
-  const programs = formCopy.programs.map((p) => ({ value: typeof p === "string" ? p : p.az, label: t(p, lang) }));
-  const categories = formCopy.categories.map((c) => ({ value: c.value, label: t(c.label, lang) }));
   return (
     <>
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
@@ -30,16 +29,7 @@ export default async function JoinUsPage() {
             </div>
             <div className="rounded-3xl bg-white p-6 shadow-[var(--shadow-card)] md:p-8" id="apply">
               <h2 className="mb-6 text-2xl">{t(joinUs.form.title, lang)}</h2>
-              <ApplicationForm
-                programs={programs}
-                categories={categories}
-                labels={{
-                  name: t(formCopy.name, lang), email: t(formCopy.email, lang), phone: t(formCopy.phone, lang),
-                  program: t(formCopy.program, lang), category: t(formCopy.category, lang), cv: t(formCopy.cv, lang),
-                  motivation: t(formCopy.motivation, lang), choose: t(formCopy.choose, lang), submit: t(formCopy.submit, lang),
-                  sending: t(formCopy.sending, lang), success: t(formCopy.success, lang), error: t(formCopy.error, lang),
-                }}
-              />
+              <ApplicationForm {...applicationFormProps(lang)} />
             </div>
           </div>
         </div>

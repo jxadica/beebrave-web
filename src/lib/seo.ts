@@ -44,7 +44,7 @@ export function organizationJsonLd(settings: { email: string; phoneHref: string;
     "@context": "https://schema.org",
     "@type": "NGO",
     name: "Be Brave",
-    alternateName: "BeeBrave",
+    alternateName: "BeBrave",
     url: SITE_URL,
     logo: abs("/wp-content/uploads/2026/03/bebrave-logo.svg"),
     email: settings.email,

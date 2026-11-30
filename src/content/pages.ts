@@ -9,7 +9,7 @@ type Item = { title: L; text: L; tag?: L };
 
 export const home = {
   meta: {
-    title: { az: "BeeBrave | Gənclərin İnkişafı və Liderlik Platforması", en: "BeeBrave | Youth Development & Leadership Platform" },
+    title: { az: "BeBrave | Gənclərin İnkişafı və Liderlik Platforması", en: "BeBrave | Youth Development & Leadership Platform" },
     description: {
       az: "Be Brave gənclərin şəxsi və peşəkar inkişaf platformasıdır: qeyri-formal təhsil, mentorluq, real layihələr və güclü icma.",
       en: "Be Brave is a personal and professional development platform for young people: non-formal education, mentorship, real projects and a strong community.",
@@ -29,11 +29,11 @@ export const home = {
     eyebrow: { az: "Bizim Hekayəmiz", en: "Our Story" },
     title: { az: "Burada sadəcə öyrənmirsən. Sınayır, yaradır, əlaqələr qurur və inkişaf edirsən.", en: "You don't just learn here. You try, create, connect and grow." },
     paragraphs: [
-      { az: "BeeBrave gənclərin öz potensialını kəşf etməsi, yeni bacarıqlar qazanması və real təcrübə əldə etməsi üçün yaradılmış inkişaf platformasıdır.", en: "BeeBrave is a development platform created so young people can discover their potential, gain new skills and get real experience." },
+      { az: "BeBrave gənclərin öz potensialını kəşf etməsi, yeni bacarıqlar qazanması və real təcrübə əldə etməsi üçün yaradılmış inkişaf platformasıdır.", en: "BeBrave is a development platform created so young people can discover their potential, gain new skills and get real experience." },
       { az: "Mentorluqdan layihələrə, təlimlərdən beynəlxalq imkanlara qədər müxtəlif yollarla gənclərə öz istiqamətlərini tapmaq və ideyalarını hərəkətə keçirmək üçün dəstək oluruq.", en: "From mentorship to projects, from trainings to international opportunities, we help young people find their direction and put their ideas into action." },
       { az: "Çünki bizcə inkişaf hazır cavablar tapmaq deyil, öz yolunu qurmaqdır.", en: "Because to us, growth isn't about finding ready-made answers — it's about building your own path." },
     ] as L[],
-    link: { az: "BeeBrave-in hekayəsi və missiyası haqqında daha ətraflı öyrən", en: "Learn more about BeeBrave's story and mission" },
+    link: { az: "BeBrave-in hekayəsi və missiyası haqqında daha ətraflı öyrən", en: "Learn more about BeBrave's story and mission" },
     image: "/wp-content/uploads/2026/05/image-6.webp",
   },
   projects: {
@@ -53,7 +53,7 @@ export const home = {
       { title: { az: "İlk Addımı Birlikdə Atırıq", en: "We Take the First Step Together" }, text: { az: "Proqrama qoşulduqdan sonra proses boyunca sənə dəstək göstəririk, öyrənir, sınayır, real təcrübə qazanır və inkişaf edirsən.", en: "Once you join, we support you throughout — you learn, experiment, gain real experience and grow." } },
     ] as Item[],
   },
-  reviews: { title: { az: "BeeBrave-dən sonra nə dəyişdi?", en: "What changed after BeeBrave?" } },
+  reviews: { title: { az: "BeBrave-dən sonra nə dəyişdi?", en: "What changed after BeBrave?" } },
   mentorship: {
     title: { az: "Mentorluq", en: "Our Mentorship" },
     accent: { az: "Proqramlarımız", en: "Programs" },
@@ -78,16 +78,6 @@ export const home = {
     image: "/wp-content/uploads/2026/03/contact-bebrave.webp",
   },
   // ---- Home v2 extras
-  /** Scrolling ticker under the hero */
-  marquee: [
-    { az: "Qeyri-formal təhsil", en: "Non-formal education" },
-    { az: "Mentorluq", en: "Mentorship" },
-    { az: "Real layihələr", en: "Real projects" },
-    { az: "Liderlik", en: "Leadership" },
-    { az: "Beynəlxalq imkanlar", en: "International opportunities" },
-    { az: "Güclü icma", en: "Strong community" },
-    { az: "Könüllülük", en: "Volunteering" },
-  ] as L[],
   /** "With youth, for youth, by youth" */
   philosophy: [
     { az: "Gənclərlə", en: "With youth" },
@@ -103,7 +93,7 @@ export const home = {
 
 export const about = {
   meta: {
-    title: { az: "BeeBrave Haqqında | Gənclərin İnkişafı və Liderlik Platforması", en: "About BeeBrave | Youth Development & Leadership Platform" },
+    title: { az: "BeBrave Haqqında | Gənclərin İnkişafı və Liderlik Platforması", en: "About BeBrave | Youth Development & Leadership Platform" },
     description: { az: "Be Brave – qeyri-formal təhsil vasitəsilə gənclərin potensialını üzə çıxaran, öyrənmə, təcrübə və icmanı birləşdirən dinamik mühit.", en: "Be Brave is a dynamic environment that unlocks young people's potential through non-formal education, combining learning, experience and community." },
   },
   hero: {
@@ -148,13 +138,13 @@ export const about = {
 
 export const forYouth = {
   meta: {
-    title: { az: "Gənclər üçün Proqramlar və İmkanlar | BeeBrave", en: "Programs & Opportunities for Youth | BeeBrave" },
+    title: { az: "Gənclər üçün Proqramlar və İmkanlar | BeBrave", en: "Programs & Opportunities for Youth | BeBrave" },
     description: { az: "Liderlik, mentorluq, təlim və praktiki inkişaf imkanları: Training New Trainers, Gənclərlə İş, Araşdırma Metodları, Brave Youth Forum.", en: "Leadership, mentorship, training and practical development: Training New Trainers, Youth Workers, Research Methods, Brave Youth Forum." },
   },
   hero: {
     eyebrow: { az: "Sənin Zamanındır!", en: "It's Your Time!" },
     title: { az: "Gənclər üçün İnkişaf və Liderlik Proqramları", en: "Development & Leadership Programs for Youth" },
-    text: { az: "BeeBrave gənclər üçün liderlik, mentorluq, təlim və praktiki inkişaf imkanları təqdim edir. Real layihələrdə iştirak et, yeni bacarıqlar qazan və öz ideyalarını hərəkətə keçir.", en: "BeeBrave offers young people leadership, mentorship, training and hands-on development. Take part in real projects, gain new skills and put your ideas into action." },
+    text: { az: "BeBrave gənclər üçün liderlik, mentorluq, təlim və praktiki inkişaf imkanları təqdim edir. Real layihələrdə iştirak et, yeni bacarıqlar qazan və öz ideyalarını hərəkətə keçir.", en: "BeBrave offers young people leadership, mentorship, training and hands-on development. Take part in real projects, gain new skills and put your ideas into action." },
     image: "/wp-content/uploads/2026/05/image-10.webp",
   },
   offers: {
@@ -192,13 +182,13 @@ export const forYouth = {
 
 export const byYouth = {
   meta: {
-    title: { az: "Gənclərin Uğur Hekayələri və Nailiyyətləri | BeeBrave", en: "Youth Success Stories & Achievements | BeeBrave" },
-    description: { az: "BeeBrave-də qazandıqları təcrübəni real layihələrə, yeni bacarıqlara və uğurlara çevirən gənclərin hekayələri.", en: "Stories of young people who turned their BeeBrave experience into real projects, new skills and success." },
+    title: { az: "Gənclərin Uğur Hekayələri və Nailiyyətləri | BeBrave", en: "Youth Success Stories & Achievements | BeBrave" },
+    description: { az: "BeBrave-də qazandıqları təcrübəni real layihələrə, yeni bacarıqlara və uğurlara çevirən gənclərin hekayələri.", en: "Stories of young people who turned their BeBrave experience into real projects, new skills and success." },
   },
   hero: {
     eyebrow: { az: "Gənclərin Səsi", en: "Youth Voices" },
     title: { az: "Gənclərin Uğur Hekayələri və Nailiyyətləri", en: "Youth Success Stories & Achievements" },
-    text: { az: "Hər inkişaf yolunun arxasında bir hekayə var. BeeBrave-də qazandıqları təcrübəni real layihələrə, yeni bacarıqlara və uğurlara çevirən gənclərlə tanış ol.", en: "Behind every growth path there's a story. Meet young people who turned their BeeBrave experience into real projects, new skills and success." },
+    text: { az: "Hər inkişaf yolunun arxasında bir hekayə var. BeBrave-də qazandıqları təcrübəni real layihələrə, yeni bacarıqlara və uğurlara çevirən gənclərlə tanış ol.", en: "Behind every growth path there's a story. Meet young people who turned their BeBrave experience into real projects, new skills and success." },
     image: "/wp-content/uploads/2026/05/image-98-1536x1023.webp",
   },
   journey: {
@@ -206,13 +196,13 @@ export const byYouth = {
     quote: { az: "Mən özüməinamı və kommunikasiya bacarıqlarımı artırmaq üçün Be Brave-ə qoşuldum. Bura mənim üçün öz səsimi tapdığım və həyatımı tamamilə dəyişən bir təcrübəyə çevrildi.", en: "I joined Be Brave to build my self-confidence and communication skills. It became the place where I found my voice — an experience that completely changed my life." },
     steps: [
       { title: { az: "Əvvəl", en: "Before" }, text: { az: "İctimaiyyət qarşısında çıxış etməkdə çətinlik çəkir və peşəkar mühitlərdə özünəinam azlığı yaşayırdı.", en: "Struggled with public speaking and lacked confidence in professional settings." } },
-      { title: { az: "BeeBrave-də", en: "At BeeBrave" }, text: { az: "6 aylıq İntensiv Mentorluq Proqramı və Liderlik Laboratoriyası.", en: "6-month Intensive Mentorship Program and Leadership Lab." } },
+      { title: { az: "BeBrave-də", en: "At BeBrave" }, text: { az: "6 aylıq İntensiv Mentorluq Proqramı və Liderlik Laboratoriyası.", en: "6-month Intensive Mentorship Program and Leadership Lab." } },
       { title: { az: "Sonra", en: "After" }, text: { az: "İcma səviyyəsində panel müzakirəsinə rəhbərlik etdi və ölkənin aparıcı QHT-lərindən birində kiçik layihə meneceri vəzifəsini qazandı.", en: "Led a community panel discussion and became a junior project manager at one of the country's leading NGOs." } },
     ] as Item[],
   },
-  reviews: { title: { az: "Gənclər BeeBrave haqqında nə deyir?", en: "What young people say about BeeBrave" } },
+  reviews: { title: { az: "Gənclər BeBrave haqqında nə deyir?", en: "What young people say about BeBrave" } },
   impact: {
-    title: { az: "BeeBrave-in Gənclərin İnkişafına Təsiri", en: "BeeBrave's Impact on Young People" },
+    title: { az: "BeBrave-in Gənclərin İnkişafına Təsiri", en: "BeBrave's Impact on Young People" },
     lead: { az: "Biz hər bir gəncin daxilindəki liderə inanırıq. Həyata keçirdiyimiz qeyri-formal təhsil metodları ilə gənclərin həyatında yaratdığımız 4 əsas müsbət dəyişiklik:", en: "We believe in the leader inside every young person. Four key changes our non-formal education creates in young people's lives:" },
     items: [
       { title: { az: "Özünəinam və Özünüifadə", en: "Confidence & Self-Expression" }, text: { az: "Gənclər öz fikirlərini sərbəst ifadə etməyi, stereotipləri qırmağı və cəmiyyətdə öz səslərini duyurmağı öyrənirlər.", en: "Young people learn to speak freely, break stereotypes and make their voices heard." } },
@@ -231,13 +221,13 @@ export const byYouth = {
 
 export const withYouth = {
   meta: {
-    title: { az: "Gənc Ekspertlər və Təlimçilər Şəbəkəsi | BeeBrave", en: "Young Experts & Trainers Network | BeeBrave" },
+    title: { az: "Gənc Ekspertlər və Təlimçilər Şəbəkəsi | BeBrave", en: "Young Experts & Trainers Network | BeBrave" },
     description: { az: "Young Expert Pool: gənclərin təlimçi, fasilitator, mentor və icma lideri kimi inkişafı, sertifikasiya və real layihələr.", en: "Young Expert Pool: growing as a trainer, facilitator, mentor and community leader, with certification and real projects." },
   },
   hero: {
     eyebrow: { az: "Gələcəyin Ekspertləri", en: "Experts of the Future" },
     title: { az: "Gənc Ekspertlər və İcma Liderləri Şəbəkəsi", en: "Young Experts & Community Leaders Network" },
-    text: { az: "BeeBrave gənclərin yalnız iştirakçı deyil, həm də təlimçi, fasilitator, mentor və icma lideri kimi inkişaf etməsinə imkan yaradır. Təcrübə qazan, sertifikasiya əldə et və real layihələrə rəhbərlik et.", en: "BeeBrave lets young people grow not only as participants but as trainers, facilitators, mentors and community leaders. Gain experience, get certified and lead real projects." },
+    text: { az: "BeBrave gənclərin yalnız iştirakçı deyil, həm də təlimçi, fasilitator, mentor və icma lideri kimi inkişaf etməsinə imkan yaradır. Təcrübə qazan, sertifikasiya əldə et və real layihələrə rəhbərlik et.", en: "BeBrave lets young people grow not only as participants but as trainers, facilitators, mentors and community leaders. Gain experience, get certified and lead real projects." },
     primary: { az: "Ekspert Ol", en: "Become an Expert" },
     secondary: { az: "Fəaliyyətimizlə Tanış Ol", en: "See Our Work" },
     image: "/wp-content/uploads/2026/05/image-876543-1536x1083.webp",
@@ -263,7 +253,7 @@ export const withYouth = {
     ] as Item[],
   },
   experts: {
-    title: { az: "BeeBrave Ekspertləri ilə Tanış Ol", en: "Meet BeeBrave's Experts" },
+    title: { az: "BeBrave Ekspertləri ilə Tanış Ol", en: "Meet BeBrave's Experts" },
     lead: { az: "Öz icmalarında müsbət dəyişikliklərə rəhbərlik edən qeyri-adi istedadlar.", en: "Exceptional talents leading positive change in their communities." },
   },
   join: {
@@ -289,12 +279,12 @@ export const withYouth = {
 
 export const partnersPage = {
   meta: {
-    title: { az: "Tərəfdaşlarımız və Əməkdaşlıq İmkanları | BeeBrave", en: "Our Partners & Collaboration | BeeBrave" },
+    title: { az: "Tərəfdaşlarımız və Əməkdaşlıq İmkanları | BeBrave", en: "Our Partners & Collaboration | BeBrave" },
     description: { az: "Be Brave gənclərin inkişafını təhsil, imkanlar, mentorluq və icma quruculuğu ilə dəstəkləyən təşkilatlarla əməkdaşlıq edir.", en: "Be Brave works with organizations that support young people through education, opportunities, mentorship and community building." },
   },
   hero: {
     eyebrow: { az: "Tərəfdaşlıq Gücü", en: "The Power of Partnership" },
-    title: { az: "BeeBrave Tərəfdaşları və Əməkdaşlıq Şəbəkəsi", en: "BeeBrave Partners & Collaboration Network" },
+    title: { az: "BeBrave Tərəfdaşları və Əməkdaşlıq Şəbəkəsi", en: "BeBrave Partners & Collaboration Network" },
     text: { az: "Be Brave gənclərin inkişafını təhsil, unikal imkanlar, mentorluq və icma quruculuğu vasitəsilə dəstəkləyən təşkilatlarla sıx əməkdaşlıq edir. Hər bir tərəfdaşımız üzvlərimizin yeni bacarıqlar qazanmasında və real iş dünyasına addım atmasında əvəzsiz rol oynayır.", en: "Be Brave works closely with organizations that support youth development through education, unique opportunities, mentorship and community building. Each partner plays a vital role in helping our members gain new skills and step into the real working world." },
   },
   list: { title: { az: "Birlikdə Çalışdığımız Qurumlar", en: "Organizations We Work With" } },
@@ -354,7 +344,12 @@ export const formCopy = {
   phone: { az: "Telefon nömrəsi", en: "Phone number" },
   program: { az: "Xidmət sahəsi", en: "Program" },
   category: { az: "Müraciət edən şəxsin kateqoriyası", en: "Applicant category" },
-  cv: { az: "CV yükləyin (PDF, maks. 5 MB)", en: "Upload CV (PDF, max 5 MB)" },
+  cv: { az: "CV yükləyin", en: "Upload your CV" },
+  cvHint: { az: "Yalnız PDF, maksimum 5 MB", en: "PDF only, max 5 MB" },
+  namePh: { az: "Adınızı və soyadınızı daxil edin", en: "Enter your first and last name" },
+  emailPh: { az: "Aktiv e-poçt ünvanınızı daxil edin", en: "Enter an email address you check" },
+  phonePh: { az: "Əlaqə nömrənizi daxil edin", en: "Enter your contact number" },
+  countryCode: { az: "Ölkə kodu", en: "Country code" },
   motivation: { az: "Motivasiya məktubu", en: "Motivation letter" },
   message: { az: "Mesajınız", en: "Your message" },
   choose: { az: "Seçin", en: "Choose" },
@@ -373,20 +368,20 @@ export const formCopy = {
 
 export const eventsPage = {
   meta: {
-    title: { az: "Tədbirlər | BeeBrave", en: "Events | BeeBrave" },
-    description: { az: "BeeBrave-in qarşıdakı və keçmiş tədbirləri: təlimlər, forumlar, vorkşoplar və icma görüşləri.", en: "Upcoming and past BeeBrave events: trainings, forums, workshops and community meetups." },
+    title: { az: "Tədbirlər | BeBrave", en: "Events | BeBrave" },
+    description: { az: "BeBrave-in qarşıdakı və keçmiş tədbirləri: təlimlər, forumlar, vorkşoplar və icma görüşləri.", en: "Upcoming and past BeBrave events: trainings, forums, workshops and community meetups." },
   },
   hero: {
     eyebrow: { az: "Tədbirlər", en: "Events" },
     title: { az: "Bizimlə Növbəti Tədbirdə Görüşək", en: "See You at Our Next Event" },
-    text: { az: "Təlimlər, forumlar, vorkşoplar və icma görüşləri — BeeBrave-in bütün tədbirləri bir yerdə.", en: "Trainings, forums, workshops and community meetups — all BeeBrave events in one place." },
+    text: { az: "Təlimlər, forumlar, vorkşoplar və icma görüşləri — BeBrave-in bütün tədbirləri bir yerdə.", en: "Trainings, forums, workshops and community meetups — all BeBrave events in one place." },
   },
 };
 
 export const expertsPage = {
   meta: {
-    title: { az: "Ekspertlərimiz | BeeBrave", en: "Our Experts | BeeBrave" },
-    description: { az: "BeeBrave-in sertifikatlı gənc ekspertləri, fasilitatorları və təlimçiləri.", en: "BeeBrave's certified young experts, facilitators and trainers." },
+    title: { az: "Ekspertlərimiz | BeBrave", en: "Our Experts | BeBrave" },
+    description: { az: "BeBrave-in sertifikatlı gənc ekspertləri, fasilitatorları və təlimçiləri.", en: "BeBrave's certified young experts, facilitators and trainers." },
   },
   title: { az: "Ekspertlərimiz", en: "Our Experts" },
   lead: { az: "Be Brave tərəfindən sertifikatlaşdırılmış gənc ekspertlər, fasilitatorlar və təlimçilər.", en: "Young experts, facilitators and trainers certified by Be Brave." },

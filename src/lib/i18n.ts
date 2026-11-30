@@ -51,7 +51,7 @@ export const ui = {
     cookies: { az: "Kuki Siyasəti", en: "Cookie Policy" },
     portal: { az: "Üzv Portalı", en: "Member Portal" },
     portalText: { az: "Mentorluq panelinizə və proqram resurslarına daxil olun.", en: "Access your mentorship panel and program resources." },
-    copyright: { az: "BeeBrave Gənclər Təşkilatı. Güclənmə və İnkişaf Naminə.", en: "BeeBrave Youth Organization. For Empowerment and Growth." },
+    copyright: { az: "BeBrave Gənclər Təşkilatı. Güclənmə və İnkişaf Naminə.", en: "BeBrave Youth Organization. For Empowerment and Growth." },
   },
   common: {
     joinUs: { az: "Bizə Qoşul", en: "Join Us" },

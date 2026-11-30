@@ -18,7 +18,7 @@ const applicationSchema = z.object({
   phone: z.string().trim().min(5).max(64),
   program: z.string().trim().min(1).max(191),
   category: z.string().trim().min(1).max(64),
-  motivation: z.string().trim().min(20).max(3000),
+  motivation: z.string().trim().min(20).max(300),
 });
 
 export async function submitApplication(_prev: FormState, form: FormData): Promise<FormState> {
