@@ -11,7 +11,7 @@ export function Img({ src, alt, className, fallbackLabel, ...rest }: Props) {
       <div
         role="img"
         aria-label={alt || fallbackLabel || ""}
-        className={`flex items-center justify-center bg-gradient-to-br from-brand-soft to-slate-100 text-4xl font-bold text-brand/60 ${className ?? ""}`}
+        className={`flex items-center justify-center bg-gradient-to-br from-brand-soft to-slate-100 text-4xl font-bold text-brand/60 ${rest.fill ? "absolute inset-0 h-full w-full" : ""} ${className ?? ""}`}
       >
         {fallbackLabel ? fallbackLabel.slice(0, 1) : ""}
       </div>

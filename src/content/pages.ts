@@ -77,6 +77,30 @@ export const home = {
     lead: { az: "Sualın var, yoxsa komandamıza qoşulmaq istəyirsən? Mesajını yaz, ən qısa zamanda sənə geri dönək!", en: "Have a question or want to join our team? Send us a message and we'll get back to you soon!" },
     image: "/wp-content/uploads/2026/03/contact-bebrave.webp",
   },
+  // ---- Home v2 extras
+  /** Text running around the spinning hero badge */
+  badge: { az: "Cəsarətli ol • Hərəkətə keç • ", en: "Be brave • Take action • " },
+  /** Scrolling ticker under the hero */
+  marquee: [
+    { az: "Qeyri-formal təhsil", en: "Non-formal education" },
+    { az: "Mentorluq", en: "Mentorship" },
+    { az: "Real layihələr", en: "Real projects" },
+    { az: "Liderlik", en: "Leadership" },
+    { az: "Beynəlxalq imkanlar", en: "International opportunities" },
+    { az: "Güclü icma", en: "Strong community" },
+    { az: "Könüllülük", en: "Volunteering" },
+  ] as L[],
+  /** "With youth, for youth, by youth" */
+  philosophy: [
+    { az: "Gənclərlə", en: "With youth" },
+    { az: "Gənclər üçün", en: "For youth" },
+    { az: "Gənclər tərəfindən", en: "By youth" },
+  ] as L[],
+  carousel: {
+    prev: { az: "Əvvəlki rəy", en: "Previous review" },
+    next: { az: "Növbəti rəy", en: "Next review" },
+  },
+  scroll: { az: "Aşağı sürüşdür", en: "Scroll down" },
 };
 
 export const about = {

@@ -77,3 +77,175 @@
     scroll-behavior: auto;
   }
 }
+
+/* ======================================================================
+   Brand shapes & generated backgrounds (home v2)
+   The logo is built from "petals": circles with one square corner.
+   ====================================================================== */
+
+/* Petal = quarter-round on three corners, square on the named one. */
+@utility petal-tl {
+  border-radius: 0 50% 50% 50%;
+}
+@utility petal-tr {
+  border-radius: 50% 0 50% 50%;
+}
+@utility petal-br {
+  border-radius: 50% 50% 0 50%;
+}
+@utility petal-bl {
+  border-radius: 50% 50% 50% 0;
+}
+
+/* Film grain (SVG turbulence, ~400 bytes, no image request). */
+@utility bg-grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Honeycomb line pattern — the "Bee" in BeeBrave. Color via currentColor-like stroke param. */
+@utility bg-hive {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64v33M0 16 28 0l28 16' fill='none' stroke='%23f9a01b' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 97px;
+}
+@utility bg-hive-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64v33M0 16 28 0l28 16' fill='none' stroke='%230f172a' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 97px;
+}
+/* Dot grid */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(15 23 42 / 0.12) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+/* Fade a pattern out toward the edges */
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+}
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+
+/* Highlighter accent: readable on white (orange text on white fails contrast). */
+@utility mark-brand {
+  background-image: linear-gradient(transparent 58%, rgb(249 160 27 / 0.55) 58%, rgb(249 160 27 / 0.55) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.08em;
+}
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+/* Hero cursor spotlight (vars set by <Spotlight>) */
+@utility spotlight {
+  background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), rgb(249 160 27 / 0.22), transparent 60%);
+}
+/* Pointer parallax for decorative layers */
+@utility parallax-1 {
+  translate: calc(var(--px, 0) * 24px) calc(var(--py, 0) * 24px);
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@utility parallax-2 {
+  translate: calc(var(--px, 0) * -40px) calc(var(--py, 0) * -40px);
+  transition: translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@utility btn-glow {
+  @apply btn bg-brand text-ink;
+  box-shadow: 0 10px 30px -10px rgb(249 160 27 / 0.8);
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -10px rgb(249 160 27 / 0.9);
+  }
+}
+@utility btn-ghost {
+  @apply btn border border-white/25 text-white;
+  transition: background-color 0.2s, border-color 0.2s;
+  &:hover {
+    background: rgb(255 255 255 / 0.08);
+    border-color: rgb(255 255 255 / 0.5);
+  }
+}
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes bb-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6%, -4%, 0) scale(1.08); }
+  66% { transform: translate3d(-5%, 5%, 0) scale(0.95); }
+}
+@keyframes bb-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+}
+@keyframes bb-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bb-marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes bb-reveal {
+  from { opacity: 0; transform: translateY(48px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bb-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes bb-grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes bb-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* All motion is opt-in: nothing moves for prefers-reduced-motion users,
+   and browsers without scroll timelines simply show the content. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-drift { animation: bb-drift 18s ease-in-out infinite; }
+  .anim-drift-slow { animation: bb-drift 26s ease-in-out infinite reverse; }
+  .anim-float { animation: bb-float 6s ease-in-out infinite; }
+  .anim-spin { animation: bb-spin 22s linear infinite; }
+  .anim-rise { animation: bb-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+  .marquee-track { animation: bb-marquee 40s linear infinite; }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track { animation-play-state: paused; }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: bb-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .grow-x {
+      transform-origin: left;
+      animation: bb-grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+    .grow-y {
+      transform-origin: top;
+      animation: bb-grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 70%;
+    }
+  }
+}
