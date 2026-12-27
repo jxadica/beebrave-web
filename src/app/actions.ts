@@ -5,6 +5,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
 import { getDb, schema } from "@/lib/db";
+import { sendMail } from "@/lib/mail";
 
 export type FormState = { ok: boolean; error?: string | null; fields?: Record<string, string> } | null;
 
@@ -29,6 +30,7 @@ export async function submitApplication(_prev: FormState, form: FormData): Promi
 
   const cv = form.get("cv");
   let cvPath: string | null = null;
+  let cvBuf: Buffer | null = null;
   if (cv instanceof File && cv.size > 0) {
     const isPdf = cv.type === "application/pdf" || cv.name.toLowerCase().endsWith(".pdf");
     if (!isPdf || cv.size > MAX_CV) return { ok: false, error: "cv", fields };
@@ -38,6 +40,7 @@ export async function submitApplication(_prev: FormState, form: FormData): Promi
     const file = `${new Date().toISOString().slice(0, 10)}-${randomUUID()}.pdf`;
     await writeFile(path.join(PRIVATE_DIR, file), buf);
     cvPath = file;
+    cvBuf = buf;
   } else {
     return { ok: false, error: "cv", fields };
   }
@@ -48,7 +51,19 @@ export async function submitApplication(_prev: FormState, form: FormData): Promi
   } else {
     console.info("[application] (no DATABASE_URL)", parsed.data.email, cvPath);
   }
-  // TODO(phase 3): email notification to info@beebrave.org
+  const d = parsed.data;
+  await sendMail({
+    subject: `New application: ${d.name} (${d.category}, ${d.program})`,
+    replyTo: d.email,
+    text: [
+      "A new application was submitted on beebrave.org.", "",
+      `Name: ${d.name}`, `Email: ${d.email}`, `Phone: ${d.phone}`,
+      `Service area: ${d.program}`, `Category: ${d.category}`, "",
+      "Motivation:", d.motivation, "",
+      cvBuf ? "The CV is attached." : "",
+    ].join("\n"),
+    attachments: cvBuf ? [{ filename: `${d.name.replace(/[^\p{L}\p{N}]+/gu, "-")}-CV.pdf`, content: cvBuf }] : undefined,
+  });
   return { ok: true };
 }
 

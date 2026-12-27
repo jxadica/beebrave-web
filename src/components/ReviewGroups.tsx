@@ -6,7 +6,7 @@ import { ReviewTabs } from "./ReviewTabs";
 
 export function ReviewGroups({ reviews, lang }: { reviews: Review[]; lang: Locale }) {
   const grid = (list: Review[]) => (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{list.map((r) => <ReviewCard key={r.id} r={r} lang={lang} />)}</div>
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{list.map((r, i) => <ReviewCard key={r.id} r={r} lang={lang} i={i} />)}</div>
   );
   const training = reviews.filter((r) => r.category === "training");
   const mentorship = reviews.filter((r) => r.category === "mentorship");

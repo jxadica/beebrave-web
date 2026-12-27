@@ -180,6 +180,43 @@ export const reviewsSeed: Review[] = [
       en: "I learned project management here myself, and after the mentor trainings I began helping other young people turn their social initiatives into reality. Be Brave is the perfect place to discover and grow the leader within.",
     },
   },
+  // PLACEHOLDER reviews (home only): sample text so the carousel can be designed/tested.
+  // Replace with real participant quotes (or publish real ones in the DB) before launch.
+  {
+    id: 10, name: "Səbinə R.", role: { az: "Proqram iştirakçısı", en: "Program participant" }, category: "general", pages: ["home"], sortOrder: 10,
+    quote: {
+      az: "Burada ilk dəfə fikirlərimi açıq bölüşməyin nə qədər vacib olduğunu hiss etdim. Komanda ruhu və dəstək mühiti məni çox motivasiya etdi.",
+      en: "Here I first felt how important it is to share my ideas openly. The team spirit and supportive atmosphere motivated me a lot.",
+    },
+  },
+  {
+    id: 11, name: "Elvin T.", role: { az: "Təlim iştirakçısı", en: "Training participant" }, category: "general", pages: ["home"], sortOrder: 11,
+    quote: {
+      az: "Təlimlər həm nəzəri, həm də praktiki idi. Öyrəndiklərimi dərhal tətbiq edə bildim və komanda ilə işləmək bacarığım xeyli artdı.",
+      en: "The trainings were both theoretical and practical. I could apply what I learned right away and my teamwork skills improved a lot.",
+    },
+  },
+  {
+    id: 12, name: "Günel A.", role: { az: "Könüllü", en: "Volunteer" }, category: "general", pages: ["home"], sortOrder: 12,
+    quote: {
+      az: "Könüllü olaraq qoşulduğum gündən yeni dostlar, yeni bacarıqlar və böyük bir icma qazandım. Be Brave mənim üçün ikinci ailəyə çevrildi.",
+      en: "Since joining as a volunteer I've gained new friends, new skills and a great community. Be Brave became a second family to me.",
+    },
+  },
+  {
+    id: 13, name: "Rəşad M.", role: { az: "Forum iştirakçısı", en: "Forum participant" }, category: "general", pages: ["home"], sortOrder: 13,
+    quote: {
+      az: "Forumda tanış olduğum insanlar mənə karyera yolumda yeni imkanlar açdı. Bu cür platformların gənclər üçün nə qədər önəmli olduğunu anladım.",
+      en: "The people I met at the forum opened new opportunities on my career path. I realised how important platforms like this are for young people.",
+    },
+  },
+  {
+    id: 14, name: "Türkan Q.", role: { az: "Mentorluq iştirakçısı", en: "Mentorship participant" }, category: "mentorship", pages: ["home"], sortOrder: 14,
+    quote: {
+      az: "Mentorum mənə yalnız məsləhət vermədi, həm də özümə inanmağı öyrətdi. Artıq hədəflərimə doğru əminliklə addımlayıram.",
+      en: "My mentor didn't just give advice, they taught me to believe in myself. Now I move toward my goals with confidence.",
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -243,10 +280,10 @@ export const teamSeed: TeamMember[] = [
   { id: 1, name: "Cəsur Mədətzadə", role: { az: "CEO", en: "CEO" }, photo: `${U}/2026/04/jasur.webp`, sortOrder: 1 },
   { id: 2, name: "Aydan Agayeva", role: { az: "Co-Founder, CPO", en: "Co-Founder, CPO" }, photo: `${U}/2026/05/aydan_aghayeva-863x1024.webp`, sortOrder: 2 },
   { id: 3, name: "Nərgiz Həbibillayeva", role: { az: "FP&A Manager", en: "FP&A Manager" }, photo: `${U}/2026/05/N%C9%99rgiz-H%C9%99bibillayeva.webp`, sortOrder: 3 },
-  { id: 4, name: "Nigar Mustafayeva", role: { az: "Project Manager", en: "Project Manager" }, photo: `${U}/2026/05/nigar_mustafayeva.webp`, sortOrder: 4 },
   { id: 5, name: "Turkan Muradzade", role: { az: "CMO", en: "CMO" }, photo: `${U}/2026/06/turkan-muradzade.webp`, sortOrder: 5 },
   { id: 6, name: "Fidan Balakişiyeva", role: { az: "People and Community Manager", en: "People and Community Manager" }, photo: `${U}/2026/06/fidan-balakisiyeva.webp`, sortOrder: 6 },
   { id: 7, name: "Xədicə Canaliyeva", role: { az: "IT Director", en: "IT Director" }, photo: `${U}/2026/07/khadija-it_compressed-771x1024.webp`, sortOrder: 7 },
+  { id: 8, name: "Rəvan Əliyev", role: { az: "Full Stack Developer", en: "Full Stack Developer" }, photo: `${U}/2026/12/ravan-aliyev.webp`, sortOrder: 8 },
 ];
 
 export const partnersSeed: Partner[] = [
@@ -266,16 +303,35 @@ export const partnersSeed: Partner[] = [
 
 export const gallerySeed: GalleryImage[] = [
   { id: 1, page: "for-youth", src: `${U}/2026/05/image-1.webp`, sortOrder: 1 },
-  { id: 2, page: "for-youth", src: `${U}/2026/05/bebrave-member-45543_compressed.webp`, sortOrder: 2 },
-  { id: 3, page: "for-youth", src: `${U}/2026/05/image-2-1.webp`, sortOrder: 3 },
-  { id: 4, page: "for-youth", src: `${U}/2026/05/image-32-1024x497.webp`, sortOrder: 4 },
-  { id: 5, page: "by-youth", src: `${U}/2026/05/image-2-1024x683.webp`, sortOrder: 1 },
-  { id: 6, page: "by-youth", src: `${U}/2026/05/image-6-1024x732.webp`, sortOrder: 2 },
-  { id: 7, page: "by-youth", src: `${U}/2026/05/image-46-1024x671.webp`, sortOrder: 3 },
-  { id: 8, page: "by-youth", src: `${U}/2026/05/image-9-1024x550.webp`, sortOrder: 4 },
-  { id: 9, page: "with-youth", src: `${U}/2026/05/image-8-1024x661.webp`, sortOrder: 1 },
-  { id: 10, page: "with-youth", src: `${U}/2026/05/image-6-1024x732.webp`, sortOrder: 2 },
-  { id: 11, page: "with-youth", src: `${U}/2026/05/image-3-1024x773.webp`, sortOrder: 3 },
+  { id: 2, page: "for-youth", src: `${U}/2026/05/image-2-1.webp`, sortOrder: 2 },
+  { id: 3, page: "for-youth", src: `${U}/2026/05/image-3.webp`, sortOrder: 3 },
+  { id: 4, page: "for-youth", src: `${U}/2026/05/image-4.webp`, sortOrder: 4 },
+  { id: 5, page: "for-youth", src: `${U}/2026/12/ev-16.webp`, sortOrder: 5 },
+  { id: 6, page: "for-youth", src: `${U}/2026/12/ev-18.webp`, sortOrder: 6 },
+  { id: 7, page: "for-youth", src: `${U}/2026/12/ev-21.webp`, sortOrder: 7 },
+  { id: 8, page: "for-youth", src: `${U}/2026/12/ev-38.webp`, sortOrder: 8 },
+  { id: 9, page: "for-youth", src: `${U}/2026/12/ev-43.webp`, sortOrder: 9 },
+  { id: 10, page: "for-youth", src: `${U}/2026/12/ev-46.webp`, sortOrder: 10 },
+  { id: 11, page: "by-youth", src: `${U}/2026/05/image-32.webp`, sortOrder: 1 },
+  { id: 12, page: "by-youth", src: `${U}/2026/05/image-98.webp`, sortOrder: 2 },
+  { id: 13, page: "by-youth", src: `${U}/2026/05/image-5.webp`, sortOrder: 3 },
+  { id: 14, page: "by-youth", src: `${U}/2026/05/image-8.webp`, sortOrder: 4 },
+  { id: 15, page: "by-youth", src: `${U}/2026/12/ev-65.webp`, sortOrder: 5 },
+  { id: 16, page: "by-youth", src: `${U}/2026/12/ev-68.webp`, sortOrder: 6 },
+  { id: 17, page: "by-youth", src: `${U}/2026/12/ev-22.webp`, sortOrder: 7 },
+  { id: 18, page: "by-youth", src: `${U}/2026/12/ev-25.webp`, sortOrder: 8 },
+  { id: 19, page: "by-youth", src: `${U}/2026/12/ev-60.webp`, sortOrder: 9 },
+  { id: 20, page: "by-youth", src: `${U}/2026/12/ev-53.webp`, sortOrder: 10 },
+  { id: 21, page: "with-youth", src: `${U}/2026/05/image-2.webp`, sortOrder: 1 },
+  { id: 22, page: "with-youth", src: `${U}/2026/05/image-6.webp`, sortOrder: 2 },
+  { id: 23, page: "with-youth", src: `${U}/2026/05/image-7.webp`, sortOrder: 3 },
+  { id: 24, page: "with-youth", src: `${U}/2026/05/image-9.webp`, sortOrder: 4 },
+  { id: 25, page: "with-youth", src: `${U}/2026/05/image-876543.webp`, sortOrder: 5 },
+  { id: 26, page: "with-youth", src: `${U}/2026/05/bebrave-member-45543_compressed.webp`, sortOrder: 6 },
+  { id: 27, page: "with-youth", src: `${U}/2026/12/ev-32.webp`, sortOrder: 7 },
+  { id: 28, page: "with-youth", src: `${U}/2026/12/ev-39.webp`, sortOrder: 8 },
+  { id: 29, page: "with-youth", src: `${U}/2026/12/ev-56.webp`, sortOrder: 9 },
+  { id: 30, page: "with-youth", src: `${U}/2026/12/ev-57.webp`, sortOrder: 10 },
 ];
 
 // ---------------------------------------------------------------------------

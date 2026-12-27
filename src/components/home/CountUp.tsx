@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
  * then counts up from 0 the first time it scrolls into view.
  * Screen readers always get the static value.
  */
-export function CountUp({ value, duration = 1600 }: { value: string; duration?: number }) {
+export function CountUp({ value, duration = 1600, replay = 0 }: { value: string; duration?: number; replay?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -17,6 +17,7 @@ export function CountUp({ value, duration = 1600 }: { value: string; duration?: 
     const [, pre, num, post] = m;
     const target = Number(num);
     let raf = 0;
+    if (replay > 0) el.textContent = `${pre}0${post}`;
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
@@ -34,7 +35,7 @@ export function CountUp({ value, duration = 1600 }: { value: string; duration?: 
       io.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [value, duration]);
+  }, [value, duration, replay]);
 
   return (
     <>

@@ -10,7 +10,7 @@ export async function Footer() {
   const s = await getSettings();
   const nav = [
     ["/about", ui.nav.about], ["/for-youth", ui.nav.forYouth], ["/by-youth", ui.nav.byYouth],
-    ["/with-youth", ui.nav.withYouth], ["/partners", ui.nav.partners], ["/events", ui.nav.events],
+    ["/with-youth", ui.nav.withYouth], ["/partners", ui.nav.partners],
   ] as const;
   const legal = [
     ["/mexfilik-siyaseti", ui.footer.privacy], ["/istifade-sertleri", ui.footer.terms], ["/kuki-siyaseti", ui.footer.cookies],

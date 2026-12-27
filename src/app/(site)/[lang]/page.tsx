@@ -1,3 +1,4 @@
+import { RoadmapSteps } from "@/components/home/RoadmapSteps";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -5,17 +6,17 @@ import { getLang } from "@/lib/lang";
 import { href, t, ui, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { home } from "@/content/pages";
-import { getFaqs, getFeaturedExperts, getPrograms, getReviews, getSettings, getEventsSplit } from "@/lib/content";
+import { getFaqs, getFeaturedExperts, getPrograms, getReviews, getSettings } from "@/lib/content";
 import type { Expert, Program } from "@/lib/types";
-import { JsonLd, faqJsonLd } from "@/components/sections";
+import { JsonLd, faqJsonLd, FaqList } from "@/components/sections";
+import { Kicker, Arrow, Petals, Bee } from "@/components/ui-bits";
 import { Img } from "@/components/Img";
 import { ApplicationForm } from "@/components/forms";
 import { applicationFormProps } from "@/lib/application-form";
-import { EventCard } from "@/components/EventCard";
 import { Spotlight } from "@/components/home/Spotlight";
-import { CountUp } from "@/components/home/CountUp";
+import { StatCard } from "@/components/home/StatCard";
 import { MentorshipTabs } from "@/components/home/MentorshipTabs";
-import { Carousel } from "@/components/home/Carousel";
+import { ReviewSlider } from "@/components/ReviewSlider";
 import { SocialIcon } from "@/components/SocialIcon";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,38 +24,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta({ path: "/", lang, title: home.meta.title, description: home.meta.description, image: home.hero.image });
 }
 
+const U = "/wp-content/uploads/2026/05";
 // ---------------------------------------------------------------- small building blocks
 const pad = (n: number) => String(n).padStart(2, "0");
 const socialKeys = ["instagram", "linkedin", "facebook", "whatsapp"] as const;
 
-function Kicker({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return (
-    <span className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest ${dark ? "bg-white/10 text-brand ring-1 ring-white/15" : "bg-ink text-brand"}`}>
-      <span aria-hidden="true" className="h-2 w-2 bg-brand petal-br" />
-      {children}
-    </span>
-  );
-}
-
-function Arrow({ className = "" }: { className?: string }) {
-  return <svg className={className} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
-}
-
-/** Decorative floating petals — the logo's building blocks. */
-function Petals() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="anim-float absolute -left-12 -top-12 h-48 w-48 bg-brand/15 petal-br" style={{ ["--r" as string]: "8deg" }} />
-      <div className="anim-float absolute -bottom-16 right-10 h-56 w-56 border-[3px] border-brand/25 petal-tl" />
-    </div>
-  );
-}
-
 // ---------------------------------------------------------------- page
 export default async function HomePage() {
   const lang = await getLang();
-  const [programs, reviews, experts, settings, faqs, events] = await Promise.all([
-    getPrograms(), getReviews("home"), getFeaturedExperts(), getSettings(), getFaqs("home"), getEventsSplit(),
+  const [programs, reviews, experts, settings, faqs] = await Promise.all([
+    getPrograms(), getReviews("home"), getFeaturedExperts(), getSettings(), getFaqs("home"),
   ]);
   const stats = settings.stats["home"] ?? [];
   const homePrograms = programs.filter((p) => p.showOnHome);
@@ -88,20 +67,25 @@ export default async function HomePage() {
                 </Link>
                 <Link href={href("/about", lang)} className="btn-ghost px-5 py-3">{t(ui.nav.about, lang)}</Link>
               </div>
-              <ul className="anim-rise mt-10 flex flex-wrap gap-2" style={{ ["--d" as string]: ".32s" }}>
-                {home.philosophy.map((p) => (
-                  <li key={p.az} className="rounded-full border border-white/15 px-3.5 py-1.5 text-sm font-semibold text-slate-200">{t(p, lang)}</li>
-                ))}
-              </ul>
             </div>
 
-            {/* visual: photo in a logo petal */}
-            <div className="relative mx-auto w-full max-w-[460px] lg:max-w-none">
-              <div aria-hidden="true" className="parallax-1 absolute inset-0 translate-x-4 translate-y-4 bg-brand petal-bl sm:translate-x-6 sm:translate-y-6" />
-              <div className="relative aspect-square overflow-hidden bg-ink-2 petal-bl">
-                <Img src={home.hero.image} alt={lang === "az" ? "Be Brave gəncləri Azərbaycan bayrağı ilə" : "Be Brave youth with the flag of Azerbaijan"} fill priority sizes="(min-width:1024px) 460px, 90vw" className="object-cover" />
+            {/* photo mosaic that mirrors the logo (same as For Youth): four petals, equal gaps, centre bee */}
+            <div className="relative mx-auto aspect-square w-full max-w-[500px] lg:max-w-none">
+              <div aria-hidden="true" className="absolute inset-6 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.35),transparent)] blur-2xl" />
+              {[
+                { src: home.hero.image, box: "right-[51.5%] bottom-[51.5%] h-[48.5%] w-[48.5%]", corner: "petal-br", pos: "object-top", alt: lang === "az" ? "Be Brave gəncləri Azərbaycan bayrağı ilə" : "Be Brave youth with the flag of Azerbaijan" },
+                { src: `${U}/image-98.webp`, box: "left-[51.5%] bottom-[51.5%] h-[42%] w-[38%]", corner: "petal-bl", pos: "object-center", alt: "" },
+                { src: `${U}/image-6.webp`, box: "right-[51.5%] top-[51.5%] h-[48.5%] w-[48.5%]", corner: "petal-tr", pos: "object-center", alt: "" },
+                { src: `${U}/image-5.webp`, box: "left-[51.5%] top-[51.5%] h-[48.5%] w-[48.5%]", corner: "petal-tl", pos: "object-center", alt: "" },
+              ].map((im, i) => (
+                <div key={im.src} className={`group absolute overflow-hidden bg-ink-2 transition-transform duration-500 hover:-translate-y-1 hover:scale-[1.03] ${im.box} ${im.corner}`}>
+                  <Img src={im.src} alt={im.alt} fill priority={i === 0} sizes="(min-width:1024px) 250px, 45vw" className={`object-cover transition-transform duration-700 group-hover:scale-110 ${im.pos}`} />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
+                </div>
+              ))}
+              <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-10 grid aspect-square w-[19%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand shadow-[0_0_0_6px_rgb(15_23_42),0_16px_36px_-10px_rgb(249_160_27/.6)]">
+                <span className="anim-float grid h-[68%] w-[68%] place-items-center rounded-full bg-white"><Bee className="h-[72%] w-[72%]" /></span>
               </div>
-
             </div>
           </div>
         </Spotlight>
@@ -168,21 +152,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ============================================================ EVENTS (only when there are any) */}
-      {events.upcoming.length > 0 && (
-        <section className="section">
-          <div className="container-bb">
-            <div className="reveal flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-[1.75rem] font-extrabold md:text-4xl">{t(ui.common.upcoming, lang)}</h2>
-              <Link href={href("/events", lang)} className="font-bold underline decoration-brand decoration-2 underline-offset-4">{t(ui.nav.events, lang)} →</Link>
-            </div>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {events.upcoming.slice(0, 3).map((e) => <div key={e.slug} className="reveal"><EventCard e={e} lang={lang} /></div>)}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ============================================================ ROADMAP */}
       <section className="px-3 sm:px-4">
         <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white bg-grain md:py-24">
@@ -193,22 +162,7 @@ export default async function HomePage() {
               <h2 className="text-3xl font-extrabold text-white md:text-5xl">{t(home.roadmap.title, lang)}</h2>
               <p className="mt-4 text-base text-slate-300 md:text-[17px]">{t(home.roadmap.lead, lang)}</p>
             </div>
-            <div className="relative mt-16">
-            {/* progress line: vertical on mobile, horizontal on desktop — drawn as you scroll */}
-            <div aria-hidden="true" className="absolute bottom-2 left-6 top-2 w-0.5 bg-white/10 lg:hidden"><div className="grow-y h-full w-full bg-brand" /></div>
-            <div aria-hidden="true" className="absolute left-8 right-8 top-8 hidden h-0.5 bg-white/10 lg:block"><div className="grow-x h-full w-full bg-brand" /></div>
-            <ol className="relative grid gap-10 pl-16 lg:grid-cols-4 lg:gap-6 lg:pl-0">
-              {home.roadmap.steps.map((s, i) => (
-                <li key={s.title.az} className="reveal relative">
-                  <span className={`absolute -left-16 top-0 grid h-12 w-12 place-items-center text-lg font-extrabold lg:static lg:h-16 lg:w-16 lg:text-2xl ${i % 2 ? "bg-white text-ink petal-tr" : "bg-brand text-ink petal-bl"}`}>
-                    {pad(i + 1)}
-                  </span>
-                  <h3 className="text-lg text-white lg:mt-6">{t(s.title, lang)}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{t(s.text, lang)}</p>
-                </li>
-              ))}
-            </ol>
-            </div>
+            <RoadmapSteps steps={home.roadmap.steps.map((s) => ({ title: t(s.title, lang), text: t(s.text, lang) }))} />
           </div>
         </div>
       </section>
@@ -222,24 +176,7 @@ export default async function HomePage() {
               <span className="mark-brand">{t(home.reviews.title, lang)}</span>
             </h2>
             <div className="mt-8">
-              <Carousel label={t(home.reviews.title, lang)} prev={t(home.carousel.prev, lang)} next={t(home.carousel.next, lang)}>
-                {reviews.map((r, i) => (
-                  <li key={r.id} className="w-[86%] shrink-0 snap-start sm:w-[60%] lg:w-[calc((100%-40px)/3)]">
-                    <figure className={`flex h-full flex-col justify-between rounded-[28px] p-7 md:p-8 ${i % 3 === 1 ? "bg-ink text-white" : i % 3 === 2 ? "bg-brand text-ink" : "bg-cream text-ink"}`}>
-                      <blockquote className={`text-base font-medium leading-relaxed ${i % 3 === 1 ? "text-slate-200" : ""}`}>“{t(r.quote, lang)}”</blockquote>
-                      <figcaption className="mt-8 flex items-center gap-3">
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden petal-br">
-                          <Img src={r.photo} alt="" fill sizes="48px" className="object-cover" fallbackLabel={r.name} />
-                        </div>
-                        <div>
-                          <p className="font-bold">{r.name}</p>
-                          {r.role && <p className={`text-sm ${i % 3 === 1 ? "text-slate-400" : "text-ink/70"}`}>{t(r.role, lang)}</p>}
-                        </div>
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </Carousel>
+              <ReviewSlider reviews={reviews} lang={lang} label={t(home.reviews.title, lang)} />
             </div>
           </div>
         </section>
@@ -292,10 +229,7 @@ export default async function HomePage() {
               <h2 className="reveal text-center text-[1.75rem] font-extrabold text-white md:text-4xl">{t(home.impact.title, lang)}</h2>
               <dl className={`mt-14 grid gap-12 text-center sm:grid-cols-2 ${stats.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} lg:gap-0 lg:divide-x lg:divide-white/10`}>
                 {stats.map((s) => (
-                  <div key={s.key} className="reveal flex flex-col-reverse px-6">
-                    <dt className="mx-auto mt-4 max-w-[16rem] text-sm font-semibold uppercase tracking-widest text-slate-300">{t(s.label, lang)}</dt>
-                    <dd className="text-6xl font-extrabold tracking-tight text-brand md:text-7xl"><CountUp value={s.value} /></dd>
-                  </div>
+                  <div key={s.key} className="reveal"><StatCard value={s.value} label={t(s.label, lang)} /></div>
                 ))}
               </dl>
             </div>
@@ -304,32 +238,7 @@ export default async function HomePage() {
       )}
 
       {/* ============================================================ FAQ */}
-      {faqs.length > 0 && (
-        <section className="section">
-          <div className="container-bb grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-            <div className="reveal lg:sticky lg:top-28 lg:self-start">
-              <Kicker>FAQ</Kicker>
-              <h2 className="mt-5 text-3xl font-extrabold leading-tight md:text-4xl">{t(ui.common.faq, lang)}</h2>
-              <p className="lead mt-4">{t(home.contact.lead, lang)}</p>
-              <a href="#contact" className="btn-dark mt-6 px-5 py-3">{t(ui.common.contactUs, lang)} <Arrow /></a>
-            </div>
-            <div className="space-y-3">
-              {faqs.map((f, i) => (
-                <details key={f.id} className="reveal group rounded-2xl border border-slate-200 bg-white transition-colors open:border-ink open:bg-ink open:text-white" name="home-faq" open={i === 0}>
-                  <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 text-left text-base font-bold md:px-6 md:text-[17px] [&::-webkit-details-marker]:hidden">
-                    <span aria-hidden="true" className="text-sm font-extrabold text-brand-dark group-open:text-brand">{pad(i + 1)}</span>
-                    <span className="flex-1">{t(f.question, lang)}</span>
-                    <span aria-hidden="true" className="relative grid h-9 w-9 shrink-0 place-items-center bg-brand-soft text-ink transition-transform duration-300 petal-br group-open:rotate-45 group-open:bg-brand">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M12 5v14M5 12h14" /></svg>
-                    </span>
-                  </summary>
-                  <p className="px-5 pb-6 pl-14 text-[15px] leading-relaxed text-slate-300 md:px-6 md:pl-[3.75rem]">{t(f.answer, lang)}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <FaqList faqs={faqs} lang={lang} />
 
       {/* ============================================================ CONTACT */}
       <section className="px-3 pb-12 sm:px-4 md:pb-16" id="contact">
@@ -351,7 +260,7 @@ export default async function HomePage() {
                     <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center bg-ink text-brand petal-br">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
                     </span>
-                    <span className="min-w-0"><span className="block text-[11px] font-bold uppercase tracking-widest opacity-60">Email</span><span className="block truncate text-sm font-bold">{settings.email}</span></span>
+                    <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-widest opacity-60">Email</span><span className="block truncate text-sm font-bold">{settings.email}</span></span>
                   </a>
                 </li>
                 <li>
@@ -359,7 +268,7 @@ export default async function HomePage() {
                     <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center bg-ink text-brand petal-bl">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
                     </span>
-                    <span className="min-w-0"><span className="block text-[11px] font-bold uppercase tracking-widest opacity-60">{lang === "az" ? "Telefon" : "Phone"}</span><span className="block truncate text-sm font-bold">{settings.phone}</span></span>
+                    <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-widest opacity-60">{lang === "az" ? "Telefon" : "Phone"}</span><span className="block truncate text-sm font-bold">{settings.phone}</span></span>
                   </a>
                 </li>
               </ul>
@@ -412,12 +321,16 @@ function ProjectTile({ p, lang, big, index, to }: { p: Program; lang: Locale; bi
           <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink" />{t(ui.common.openForApplications, lang)}
         </span>
       )}
-      <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-7">
+      <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-7 md:pr-[5.5rem]">
         <h3 className={`text-white ${big ? "text-xl md:text-3xl" : "text-lg"}`}>{t(p.title, lang)}</h3>
         {p.summary && (
-          <p className={`mt-2 text-sm text-white/85 transition-all duration-500 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 ${big ? "max-w-xl md:text-base" : "line-clamp-2"}`}>
-            {t(p.summary, lang)}
-          </p>
+          <div className="grid transition-[grid-template-rows] duration-500 ease-out lg:[@media(hover:hover)]:grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
+            <div className="overflow-hidden">
+              <p className={`pt-2 text-sm text-white/85 transition-opacity duration-500 lg:[@media(hover:hover)]:opacity-0 lg:group-hover:opacity-100 group-focus-visible:opacity-100 ${big ? "max-w-xl md:text-base" : "line-clamp-2"}`}>
+                {t(p.summary, lang)}
+              </p>
+            </div>
+          </div>
         )}
       </div>
       <span aria-hidden="true" className="absolute bottom-6 right-6 hidden h-11 w-11 place-items-center rounded-full bg-brand text-ink opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100 md:grid"><Arrow /></span>
@@ -431,7 +344,7 @@ function ExpertPortrait({ e, lang }: { e: Expert; lang: Locale }) {
       <div className="relative aspect-[5/4] overflow-hidden rounded-[22px] bg-slate-100">
         <Img src={e.photo} alt="" fill sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw"
           className="object-cover object-top transition-transform duration-700 group-hover:scale-105" fallbackLabel={e.name} />
-        {e.code && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold tracking-wide text-ink backdrop-blur">{e.code}</span>}
+        {e.code && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold tracking-wide text-ink backdrop-blur">{e.code}</span>}
       </div>
       <div className="flex items-center gap-3 px-3 pb-2 pt-4">
         <div className="min-w-0 flex-1">

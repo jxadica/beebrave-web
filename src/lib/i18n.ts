@@ -54,6 +54,12 @@ export const ui = {
     copyright: { az: "BeBrave Gənclər Təşkilatı. Güclənmə və İnkişaf Naminə.", en: "BeBrave Youth Organization. For Empowerment and Growth." },
   },
   common: {
+    galleryPrev: { az: "Əvvəlki şəkillər", en: "Previous photos" },
+    galleryNext: { az: "Növbəti şəkillər", en: "Next photos" },
+    photoOpen: { az: "Şəkli böyüt", en: "View photo" },
+    photoClose: { az: "Bağla", en: "Close" },
+    photoPrev: { az: "Əvvəlki şəkil", en: "Previous photo" },
+    photoNext: { az: "Növbəti şəkil", en: "Next photo" },
     joinUs: { az: "Bizə Qoşul", en: "Join Us" },
     contactUs: { az: "Bizimlə Əlaqə", en: "Contact Us" },
     learnMore: { az: "Daha Ətraflı", en: "Learn More" },

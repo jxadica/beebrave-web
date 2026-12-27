@@ -16,7 +16,7 @@ export function pageMeta({
 }): Metadata {
   const ttl = t(title, lang);
   const desc = t(description, lang);
-  const img = media(image ?? "/wp-content/uploads/2026/03/1.4-2.png");
+  const img = media(image ?? "/wp-content/uploads/2026/03/1.4-2.webp");
   return {
     title: { absolute: ttl },
     description: desc,

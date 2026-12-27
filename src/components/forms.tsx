@@ -5,7 +5,9 @@ import { submitApplication, submitContact, type FormState } from "@/app/actions"
 
 type Opt = { value: string; label: string };
 
-const input = "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-ink placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
+const inputBase = "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-ink placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
+const inputSm = inputBase.replace("px-4 py-3 text-base","px-3 py-2 text-sm");
+const input = inputBase;
 const labelCls = "block text-sm font-semibold text-ink";
 
 function Honeypot() {
@@ -55,11 +57,12 @@ export function ApplicationForm({
   const [number, setNumber] = useState(v.phoneNumber ?? "");
   const [motivation, setMotivation] = useState(v.motivation ?? "");
   const id = useId();
+  const input = compact ? inputSm : inputBase;
   if (state?.ok) return <Status state={state} success={labels.success} error={labels.error} />;
   const dial = COUNTRY_CODES.find((c) => c[0] === code)?.[1] ?? "+994";
   const f = (name: string) => `${id}-${name}`;
   return (
-    <form action={action} className={`relative grid grid-cols-1 sm:grid-cols-2 ${compact ? "gap-4" : "gap-5"}`}>
+    <form action={action} className={`relative grid grid-cols-1 sm:grid-cols-2 ${compact ? "gap-3" : "gap-5"}`}>
       <Honeypot />
       <div className="sm:col-span-2">
         <label className={labelCls} htmlFor={f("name")}>{labels.name} *</label>
@@ -74,14 +77,14 @@ export function ApplicationForm({
         <div className="mt-1.5 flex rounded-lg border border-slate-300 bg-white focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30">
           <select
             name="phoneCode" aria-label={labels.countryCode} value={code} onChange={(e) => setCode(e.target.value)}
-            className="w-[6.5rem] shrink-0 rounded-l-lg border-r border-slate-200 bg-slate-50 px-3 py-3 text-sm font-semibold text-ink focus:outline-none"
+            className={`w-[6.5rem] shrink-0 rounded-l-lg border-r border-slate-200 bg-slate-50 px-3 ${compact ? "py-2" : "py-3"} text-sm font-semibold text-ink focus:outline-none`}
           >
             {COUNTRY_CODES.map(([iso, d]) => <option key={iso} value={iso}>{`${iso} ${d}`}</option>)}
           </select>
           <input
             id={f("phone")} name="phoneNumber" type="tel" required autoComplete="tel-national" inputMode="tel"
             placeholder={labels.phonePh} value={number} onChange={(e) => setNumber(e.target.value)}
-            className="w-0 min-w-0 flex-1 rounded-r-lg bg-transparent px-3 py-3 text-base text-ink placeholder:text-slate-400 focus:outline-none"
+            className={`w-0 min-w-0 flex-1 rounded-r-lg bg-transparent px-3 ${compact ? "py-2 text-sm" : "py-3 text-base"} text-ink placeholder:text-slate-400 focus:outline-none`}
           />
         </div>
         {/* what the server stores: "+994 50 123 45 67" */}
@@ -104,13 +107,13 @@ export function ApplicationForm({
       <div className="sm:col-span-2">
         <label className={labelCls} htmlFor={f("cv")}>{labels.cv} *</label>
         <input id={f("cv")} name="cv" type="file" required accept="application/pdf,.pdf" aria-describedby={f("cv-hint")}
-          className={`${input} cursor-pointer py-2.5 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white`} />
-        <p id={f("cv-hint")} className="mt-1.5 text-xs text-slate-500">{labels.cvHint}</p>
+          className={`${input} cursor-pointer py-1.5 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-1 file:text-xs file:font-semibold file:text-white`} />
+        <p id={f("cv-hint")} className="mt-1.5 text-xs text-slate-600">{labels.cvHint}</p>
       </div>
       <div className="sm:col-span-2">
         <div className="flex items-end justify-between gap-3">
           <label className={labelCls} htmlFor={f("motivation")}>{labels.motivation} *</label>
-          <span aria-live="polite" className={`text-xs font-semibold tabular-nums ${motivation.length >= MOTIVATION_MAX ? "text-red-700" : "text-slate-500"}`}>
+          <span aria-live="polite" className={`text-xs font-semibold tabular-nums ${motivation.length >= MOTIVATION_MAX ? "text-red-700" : "text-slate-600"}`}>
             {motivation.length} / {MOTIVATION_MAX}
           </span>
         </div>
@@ -119,7 +122,7 @@ export function ApplicationForm({
       </div>
       <div className="space-y-4 sm:col-span-2">
         {state && !state.ok && <Status state={state} success={labels.success} error={labels.error} />}
-        <button type="submit" disabled={pending} className={`btn-dark w-full py-4 disabled:opacity-60 ${compact ? "" : "sm:w-auto"}`}>
+        <button type="submit" disabled={pending} className={`btn-dark w-full ${compact ? "py-3" : "py-4"} disabled:opacity-60 ${compact ? "" : "sm:w-auto"}`}>
           {pending ? labels.sending : labels.submit}
         </button>
       </div>

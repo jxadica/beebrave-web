@@ -23,7 +23,7 @@ export const home = {
       az: "Be Brave gənclərin şəxsi və peşəkar inkişaf platformasıdır. Burada qeyri-formal təhsil, real təcrübə və güclü icma bir araya gəlir. Biz gənclərlə, gənclər üçün və gənclər tərəfindən öyrənirik.",
       en: "Be Brave is a personal and professional development platform for young people, where non-formal education, real experience and a strong community come together. We learn with youth, for youth and by youth.",
     },
-    image: "/wp-content/uploads/2026/03/1.4-2.png",
+    image: "/wp-content/uploads/2026/03/1.4-2.webp",
   },
   story: {
     eyebrow: { az: "Bizim Hekayəmiz", en: "Our Story" },
@@ -80,9 +80,9 @@ export const home = {
   // ---- Home v2 extras
   /** "With youth, for youth, by youth" */
   philosophy: [
-    { az: "Gənclərlə", en: "With youth" },
-    { az: "Gənclər üçün", en: "For youth" },
-    { az: "Gənclər tərəfindən", en: "By youth" },
+    { az: "Öyrən", en: "Learn" },
+    { az: "İnkişaf et", en: "Grow" },
+    { az: "Lider ol", en: "Lead" },
   ] as L[],
   carousel: {
     prev: { az: "Əvvəlki rəy", en: "Previous review" },
@@ -110,15 +110,20 @@ export const about = {
       { az: "Məhz bu boşluğu doldurmaq üçün Be Brave olaraq yola çıxdıq. Fəlsəfəmiz sadədir: “Gənclərlə, gənclər üçün və gənclər tərəfindən”.", en: "We set out as Be Brave to fill exactly that gap. Our philosophy is simple: “With youth, for youth, by youth”." },
       { az: "Biz stereotipləri qırır, gənclərin bir-birinə mentorluq etdiyi və birlikdə böyüdüyü müasir bir öyrənmə məkanı təklif edirik.", en: "We break stereotypes and offer a modern learning space where young people mentor each other and grow together." },
     ] as L[],
-    image: "/wp-content/uploads/2026/05/image-6.webp",
+    image: "/wp-content/uploads/2026/05/image-8.webp",
   },
   services: [
     { title: { az: "Təlimlər", en: "Trainings" }, text: { az: "Şəxsi inkişaf, beynəlxalq layihələr və qeyri-formal təhsil metodologiyaları üzrə interaktiv və təcrübi təlimlər təşkil edirik.", en: "We run interactive, hands-on trainings on personal development, international projects and non-formal education methods." } },
     { title: { az: "Mentorluq", en: "Mentorship" }, text: { az: "Layihə, təlim və karyera əsaslı fərdi və “peer-to-peer” dəstək proqramları ilə gəncləri düzgün hədəfə yönləndiririk.", en: "We guide young people towards the right goals with project-, training- and career-based personal and peer-to-peer support programs." } },
     { title: { az: "İcma", en: "Community" }, text: { az: "Gənclərin özlərini təhlükəsiz, qəbul olunmuş və dəyərli hiss etdikləri fəal, bərabərhüquqlu və kreativ şəbəkə qururuq.", en: "We build an active, equal and creative network where young people feel safe, accepted and valued." } },
   ] as Item[],
-  team: { title: { az: "Komandamız", en: "Our Team" } },
+  what: { eyebrow: { az: "Nə Edirik?", en: "What We Do" }, title: { az: "Üç Əsas İstiqamət", en: "Three Core Directions" } },
+  storyEyebrow: { az: "Necə Başladıq?", en: "How We Started" },
+  explore: { az: "Daha Ətraflı", en: "Learn More" },
+  quote: { az: "Gənclərlə, gənclər üçün və gənclər tərəfindən", en: "With youth, for youth, by youth" },
+  team: { eyebrow: { az: "Arxasında Kimlər Var?", en: "Who's Behind It" }, title: { az: "Komandamız", en: "Our Team" } },
   values: {
+    hint: { az: "Hər hərfə toxun və dəyərimizi kəşf et", en: "Tap each letter to discover its value" },
     title: { az: "\"BRAVE\" Nədir?", en: "What Is \"BRAVE\"?" },
     lead: { az: "Bizim adımız sadəcə bir söz deyil, gənclərə ötürmək istədiyimiz fundamental dəyərlərin məcmusudur:", en: "Our name isn't just a word — it's the set of core values we want to pass on to young people:" },
     items: [
@@ -148,6 +153,7 @@ export const forYouth = {
     image: "/wp-content/uploads/2026/05/image-10.webp",
   },
   offers: {
+    eyebrow: { az: "Üstünlüklər", en: "Perks" },
     title: { az: "Gənclər üçün Hansı İmkanları Təklif Edirik?", en: "What Do We Offer Young People?" },
     lead: { az: "Nəzəriyyədən uzaq, tamamilə təcrübəyə əsaslanan proqramlarımızla öz gələcəyini bu gündən inşa et. Bizimlə qazanacağın fərqli təcrübələr:", en: "Build your future today with fully hands-on programs. Experiences you'll gain with us:" },
     items: [
@@ -168,8 +174,9 @@ export const forYouth = {
       { title: { az: "Mentorlarla Çalış", en: "Work with Mentors" }, text: { az: "Öz yerli layihəni reallaşdırmaq və uğurla idarə etmək üçün fərdi (1:1) mentor dəstəyi al.", en: "Get 1:1 mentor support to launch and run your own local project." } },
     ] as Item[],
   },
-  active: { title: { az: "Aktiv Proqramlarımız", en: "Our Active Programs" } },
+  active: { eyebrow: { az: "İndi Başla", en: "Start Now" }, title: { az: "Aktiv Proqramlarımız", en: "Our Active Programs" } },
   community: {
+    eyebrow: { az: "Birlikdə Güclüyük", en: "Stronger Together" },
     title: { az: "İcmanın Bir Parçası Ol", en: "Be Part of the Community" },
     text: { az: "Biz sadəcə bir QHT deyilik; biz yenilikçilərdən, xəyalpərəstlərdən və hərəkətə keçənlərdən ibarət böyük bir ailəyik. Səninlə eyni məqsədi və enerjini paylaşan həmyaşıdlarınla burada bağlantı qur!", en: "We're not just an NGO — we're a big family of innovators, dreamers and doers. Connect here with peers who share your goals and energy!" },
   },
@@ -189,19 +196,11 @@ export const byYouth = {
     eyebrow: { az: "Gənclərin Səsi", en: "Youth Voices" },
     title: { az: "Gənclərin Uğur Hekayələri və Nailiyyətləri", en: "Youth Success Stories & Achievements" },
     text: { az: "Hər inkişaf yolunun arxasında bir hekayə var. BeBrave-də qazandıqları təcrübəni real layihələrə, yeni bacarıqlara və uğurlara çevirən gənclərlə tanış ol.", en: "Behind every growth path there's a story. Meet young people who turned their BeBrave experience into real projects, new skills and success." },
-    image: "/wp-content/uploads/2026/05/image-98-1536x1023.webp",
+    image: "/wp-content/uploads/2026/05/image-98.webp",
   },
-  journey: {
-    eyebrow: { az: "İnkişaf Səyahəti", en: "Growth Journey" },
-    quote: { az: "Mən özüməinamı və kommunikasiya bacarıqlarımı artırmaq üçün Be Brave-ə qoşuldum. Bura mənim üçün öz səsimi tapdığım və həyatımı tamamilə dəyişən bir təcrübəyə çevrildi.", en: "I joined Be Brave to build my self-confidence and communication skills. It became the place where I found my voice — an experience that completely changed my life." },
-    steps: [
-      { title: { az: "Əvvəl", en: "Before" }, text: { az: "İctimaiyyət qarşısında çıxış etməkdə çətinlik çəkir və peşəkar mühitlərdə özünəinam azlığı yaşayırdı.", en: "Struggled with public speaking and lacked confidence in professional settings." } },
-      { title: { az: "BeBrave-də", en: "At BeBrave" }, text: { az: "6 aylıq İntensiv Mentorluq Proqramı və Liderlik Laboratoriyası.", en: "6-month Intensive Mentorship Program and Leadership Lab." } },
-      { title: { az: "Sonra", en: "After" }, text: { az: "İcma səviyyəsində panel müzakirəsinə rəhbərlik etdi və ölkənin aparıcı QHT-lərindən birində kiçik layihə meneceri vəzifəsini qazandı.", en: "Led a community panel discussion and became a junior project manager at one of the country's leading NGOs." } },
-    ] as Item[],
-  },
-  reviews: { title: { az: "Gənclər BeBrave haqqında nə deyir?", en: "What young people say about BeBrave" } },
+  reviews: { eyebrow: { az: "Rəylər", en: "Reviews" }, title: { az: "Gənclər BeBrave haqqında nə deyir?", en: "What young people say about BeBrave" } },
   impact: {
+    eyebrow: { az: "Nəticələr", en: "Results" },
     title: { az: "BeBrave-in Gənclərin İnkişafına Təsiri", en: "BeBrave's Impact on Young People" },
     lead: { az: "Biz hər bir gəncin daxilindəki liderə inanırıq. Həyata keçirdiyimiz qeyri-formal təhsil metodları ilə gənclərin həyatında yaratdığımız 4 əsas müsbət dəyişiklik:", en: "We believe in the leader inside every young person. Four key changes our non-formal education creates in young people's lives:" },
     items: [
@@ -211,7 +210,8 @@ export const byYouth = {
       { title: { az: "Peşəkar Şəbəkə", en: "Professional Network" }, text: { az: "Gənclər həmyaşıdları, ekspertlər və QHT rəhbərləri ilə sıx əlaqələr quraraq gələcək karyeraları üçün möhkəm təməl atırlar.", en: "Young people build close ties with peers, experts and NGO leaders — a solid foundation for their careers." } },
     ] as Item[],
   },
-  gallery: { title: { az: "Be Brave Ailəsindən Unudulmaz Anlar", en: "Unforgettable Moments from the Be Brave Family" } },
+  storiesEyebrow: { az: "Oxu və İlhamlan", en: "Read & Get Inspired" },
+  gallery: { eyebrow: { az: "Qalereya", en: "Gallery" }, title: { az: "Be Brave Ailəsindən Unudulmaz Anlar", en: "Unforgettable Moments from the Be Brave Family" } },
   cta: {
     title: { az: "Növbəti Uğur Hekayəsi Səninki Olsun!", en: "Make the Next Success Story Yours!" },
     text: { az: "Özünə inanmağın, yeni bacarıqlar qazanmağın və gələcəyini dəyişdirməyin tam zamanıdır. Be Brave icmasına qoşul və öz inkişaf səyahətini bu gün başlat!", en: "It's time to believe in yourself, gain new skills and change your future. Join the Be Brave community and start your journey today!" },
@@ -230,9 +230,10 @@ export const withYouth = {
     text: { az: "BeBrave gənclərin yalnız iştirakçı deyil, həm də təlimçi, fasilitator, mentor və icma lideri kimi inkişaf etməsinə imkan yaradır. Təcrübə qazan, sertifikasiya əldə et və real layihələrə rəhbərlik et.", en: "BeBrave lets young people grow not only as participants but as trainers, facilitators, mentors and community leaders. Gain experience, get certified and lead real projects." },
     primary: { az: "Ekspert Ol", en: "Become an Expert" },
     secondary: { az: "Fəaliyyətimizlə Tanış Ol", en: "See Our Work" },
-    image: "/wp-content/uploads/2026/05/image-876543-1536x1083.webp",
+    image: "/wp-content/uploads/2026/05/image-876543.webp",
   },
   pool: {
+    eyebrow: { az: "Şəbəkə", en: "The Network" },
     title: { az: "Young Expert Pool", en: "Young Expert Pool" },
     lead: { az: "Peşəkarlığı və icma yönümlü fəaliyyəti ilə seçilən gənc təlimçi, fasilitator və mütəxəssislərin sürətlə böyüyən komandası.", en: "A fast-growing team of young trainers, facilitators and specialists known for their professionalism and community focus." },
     items: [
@@ -241,9 +242,10 @@ export const withYouth = {
       { title: { az: "Tədris və Fasilitasiyada Yüksək Keyfiyyət", en: "High-Quality Teaching & Facilitation" }, text: { az: "Müasir pedaqoji yanaşmalara və yüksək keyfiyyətli təlim metodikalarına tam sadiqlik.", en: "Full commitment to modern teaching approaches and high-quality training methods." } },
     ] as Item[],
     note: { az: "Gənclər üçün təqdim etdiyimiz mentorluq proqramları ekspertlik yolunda ilk addımı atmağa kömək edir.", en: "Our mentorship programs for young people help you take the first step on the path to expertise." },
-    image: "/wp-content/uploads/2026/05/image-8-1024x661.webp",
+    image: "/wp-content/uploads/2026/05/image-8.webp",
   },
   journey: {
+    eyebrow: { az: "Yol Xəritəsi", en: "Roadmap" },
     title: { az: "Ekspertlik Səyahəti", en: "The Expert Journey" },
     steps: [
       { title: { az: "Müraciət / Namizədlik", en: "Application / Nomination" }, text: { az: "Portfolionu bizə göndər və ya icma daxilindən namizəd göstəril.", en: "Send us your portfolio or get nominated from within the community." } },
@@ -253,6 +255,7 @@ export const withYouth = {
     ] as Item[],
   },
   experts: {
+    eyebrow: { az: "Komanda", en: "The Team" },
     title: { az: "BeBrave Ekspertləri ilə Tanış Ol", en: "Meet BeBrave's Experts" },
     lead: { az: "Öz icmalarında müsbət dəyişikliklərə rəhbərlik edən qeyri-adi istedadlar.", en: "Exceptional talents leading positive change in their communities." },
   },
@@ -261,6 +264,7 @@ export const withYouth = {
     button: { az: "Ekspert Kimi Müraciət Et", en: "Apply as an Expert" },
   },
   groups: {
+    eyebrow: { az: "Əməkdaşlıq", en: "Collaboration" },
     title: { az: "İşçi Qrupları", en: "Working Groups" },
     lead: { az: "İşçi qrupları gənclərin ortaq maraqlar ətrafında birləşərək yeni ideyalar inkişaf etdirdiyi və birgə layihələr həyata keçirdiyi əməkdaşlıq platformasıdır.", en: "Working groups are where young people come together around shared interests to develop ideas and run joint projects." },
     items: [
@@ -272,6 +276,7 @@ export const withYouth = {
     ] as Item[],
   },
   gallery: {
+    eyebrow: { az: "Qalereya", en: "Gallery" },
     title: { az: "Canlı İcmamızdan Kadrlar", en: "Moments from Our Community" },
     lead: { az: "Keçirdiyimiz vorkşoplar və aktiv fəaliyyətlərimiz zamanı yaranan yüksək gənclik enerjisinin vizual əksi.", en: "The youthful energy of our workshops and activities, captured." },
   },
@@ -283,12 +288,16 @@ export const partnersPage = {
     description: { az: "Be Brave gənclərin inkişafını təhsil, imkanlar, mentorluq və icma quruculuğu ilə dəstəkləyən təşkilatlarla əməkdaşlıq edir.", en: "Be Brave works with organizations that support young people through education, opportunities, mentorship and community building." },
   },
   hero: {
+    image: "/wp-content/uploads/2026/05/image-10.webp",
+    count: { az: "tərəfdaş təşkilat", en: "partner organizations" },
     eyebrow: { az: "Tərəfdaşlıq Gücü", en: "The Power of Partnership" },
     title: { az: "BeBrave Tərəfdaşları və Əməkdaşlıq Şəbəkəsi", en: "BeBrave Partners & Collaboration Network" },
     text: { az: "Be Brave gənclərin inkişafını təhsil, unikal imkanlar, mentorluq və icma quruculuğu vasitəsilə dəstəkləyən təşkilatlarla sıx əməkdaşlıq edir. Hər bir tərəfdaşımız üzvlərimizin yeni bacarıqlar qazanmasında və real iş dünyasına addım atmasında əvəzsiz rol oynayır.", en: "Be Brave works closely with organizations that support youth development through education, unique opportunities, mentorship and community building. Each partner plays a vital role in helping our members gain new skills and step into the real working world." },
   },
-  list: { title: { az: "Birlikdə Çalışdığımız Qurumlar", en: "Organizations We Work With" } },
+  list: { eyebrow: { az: "Tərəfdaşlar", en: "Partners" }, title: { az: "Birlikdə Çalışdığımız Qurumlar", en: "Organizations We Work With" } },
   benefits: {
+    eyebrow: { az: "Üstünlüklər", en: "Perks" },
+    all: { az: "Bütün proqramlara nəzər yetir", en: "See all programs" },
     title: { az: "Tərəfdaşlıq Şəbəkəmizin Sənə Qazandırdıqları", en: "What Our Partner Network Gives You" },
     items: [
       { title: { az: "Öyrənmə İmkanları", en: "Learning Opportunities" }, text: { az: "Xüsusi olaraq gənclər üçün hazırlanmış interaktiv vorkşoplar, peşəkar təlimlər və təhsil proqramları.", en: "Interactive workshops, professional trainings and education programs designed for young people." } },
@@ -318,6 +327,7 @@ export const joinUs = {
   },
   form: { title: { az: "Müraciət Formu", en: "Application Form" } },
   audience: {
+    eyebrow: { az: "Kimlər Üçün", en: "For Whom" },
     title: { az: "Be Brave Kimlər Üçündür?", en: "Who Is Be Brave For?" },
     items: [
       { title: { az: "Tələbələr", en: "Students" }, text: { az: "Praktiki təcrübə qazanaraq liderlik, komanda işi və effektiv kommunikasiya bacarıqlarını universitet illərindən formalaşdır.", en: "Build leadership, teamwork and communication skills through hands-on experience during university." } },
@@ -327,6 +337,7 @@ export const joinUs = {
     ] as Item[],
   },
   why: {
+    eyebrow: { az: "Üstünlüklər", en: "Perks" },
     title: { az: "Niyə Be Brave İcmasına Qoşulmalısan?", en: "Why Join the Be Brave Community?" },
     items: [
       { title: { az: "Liderlik Bacarıqlarının İnkişafı", en: "Leadership Development" }, text: { az: "Yüksək məsuliyyət tələb edən real layihə mühitlərində özünəinamını artır, kütlə qarşısında sərbəst çıxış etməyi və komandaları idarə etməyi öyrən.", en: "Build confidence in real, high-responsibility projects, and learn to speak in public and lead teams." } },
@@ -335,7 +346,7 @@ export const joinUs = {
       { tag: { az: "İnkişaf Yolu", en: "Growth Path" }, title: { az: "Tanınma və Fərdi Yüksəliş", en: "Recognition & Personal Growth" }, text: { az: "İstənilən CV-də səni digərlərindən fərqləndirəcək rəsmi sertifikatlar, real iş dünyası təcrübəsi və fərdi inkişafın üçün sistemli bir yol xəritəsi qazan.", en: "Earn official certificates that make your CV stand out, real work experience and a clear roadmap for your growth." } },
     ] as Item[],
   },
-  reviews: { title: { az: "İnkişafın Səsi", en: "Voices of Growth" } },
+  reviews: { eyebrow: { az: "Rəylər", en: "Reviews" }, title: { az: "İnkişafın Səsi", en: "Voices of Growth" } },
 };
 
 export const formCopy = {
@@ -366,18 +377,6 @@ export const formCopy = {
   ],
 };
 
-export const eventsPage = {
-  meta: {
-    title: { az: "Tədbirlər | BeBrave", en: "Events | BeBrave" },
-    description: { az: "BeBrave-in qarşıdakı və keçmiş tədbirləri: təlimlər, forumlar, vorkşoplar və icma görüşləri.", en: "Upcoming and past BeBrave events: trainings, forums, workshops and community meetups." },
-  },
-  hero: {
-    eyebrow: { az: "Tədbirlər", en: "Events" },
-    title: { az: "Bizimlə Növbəti Tədbirdə Görüşək", en: "See You at Our Next Event" },
-    text: { az: "Təlimlər, forumlar, vorkşoplar və icma görüşləri — BeBrave-in bütün tədbirləri bir yerdə.", en: "Trainings, forums, workshops and community meetups — all BeBrave events in one place." },
-  },
-};
-
 export const expertsPage = {
   meta: {
     title: { az: "Ekspertlərimiz | BeBrave", en: "Our Experts | BeBrave" },
@@ -389,6 +388,13 @@ export const expertsPage = {
     junior: { az: "Gənc Ekspert", en: "Junior Expert" },
     senior: { az: "Baş Ekspert", en: "Senior Expert" },
     facilitator: { az: "Fasilitator", en: "Facilitator" },
+  },
+  profile: {
+    about: { az: "Ekspert Haqqında", en: "About the Expert" },
+    card: { az: "Doğrulama", en: "Verification" },
+    code: { az: "Ekspert kodu", en: "Expert code" },
+    role: { az: "Statusu", en: "Status" },
+    more: { az: "Digər Ekspertlər", en: "More Experts" },
   },
   verifiedText: {
     az: "Bu şəxs Be Brave tərəfindən sertifikatlaşdırılmış ekspertdir. Bu səhifə sertifikatdakı QR kod vasitəsilə təsdiq üçün istifadə olunur.",

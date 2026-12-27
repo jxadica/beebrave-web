@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 88],
     // Until /wp-content/uploads is copied into /public, images are served
     // from the live WordPress site.
     remotePatterns: [{ protocol: "https", hostname: "beebrave.org", pathname: "/wp-content/uploads/**" }],
