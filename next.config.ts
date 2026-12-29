@@ -8,8 +8,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   experimental: {
-    // CV uploads on /join-us/ (max 5 MB + multipart overhead)
-    serverActions: { bodySizeLimit: "6mb" },
+    // CV uploads on /join-us/ (max 5 MB) and admin photo uploads (max 12 MB), plus multipart overhead
+    serverActions: { bodySizeLimit: "16mb" },
   },
   images: {
     formats: ["image/avif", "image/webp"],

@@ -41,8 +41,22 @@ npm run dev
    then remove `NEXT_PUBLIC_MEDIA_ORIGIN`.
 5. Test on a staging subdomain with `NEXT_PUBLIC_NOINDEX=1` before switching beebrave.org.
 
-## Still to do (phase 2–3)
+## Admin panel (`/admin`)
 
-- `/admin`: login + roles (admin/editor), CRUD for every table, QR generator (SVG + PNG) for experts.
-- Email notifications for applications and contact messages.
+Sign-in page: `https://beebrave.org/admin/`. Managers add experts (photo, texts, page address), create the certificate QR code
+(PNG + SVG download; the page address locks once the QR exists), and edit team, partners, reviews, programs, stories, gallery,
+FAQ, legal pages, contact details / impact numbers, and read applications (with private CV download) and contact messages.
+Every save refreshes the public pages immediately.
+
+First admin (run once on the server, after `db:push`):
+
+```bash
+npm run admin:create -- "manager@beebrave.org" "Full Name" "a-long-password-10+"
+```
+
+More users: Admin users page. Uploaded photos live in `UPLOAD_DIR` (default `storage/uploads`; **set it to a folder outside the app folder in production**), CVs in `PRIVATE_UPLOAD_DIR`. Back both folders up.
+
+## Still to do
+
+- Email notification for contact-form messages (applications are already emailed).
 - Copy legal page texts (privacy, terms, cookies) — currently empty.
