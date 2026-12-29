@@ -1,3 +1,4 @@
+import "@fontsource-variable/montserrat";
 import "../../globals.css";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";

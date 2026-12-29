@@ -1,3 +1,4 @@
+import "@fontsource-variable/montserrat";
 import "../../globals.css";
 import { Suspense, type ReactNode } from "react";
 import type { Metadata, Viewport } from "next";

@@ -18,7 +18,9 @@ const nextConfig: NextConfig = {
     // from the live WordPress site.
     remotePatterns: [{ protocol: "https", hostname: "beebrave.org", pathname: "/wp-content/uploads/**" }],
   },
-  turbopack: {
+  // PRECOMPILE_CSS=1 (set on the Hostinger build): Tailwind is compiled by scripts/build.mjs first, so Turbopack
+  // does not need to start a helper Node process for the CSS (that process fails inside the Hostinger build container).
+  turbopack: process.env.PRECOMPILE_CSS === "1" ? {} : {
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

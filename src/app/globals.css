@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/montserrat";
 
 @theme {
   --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
