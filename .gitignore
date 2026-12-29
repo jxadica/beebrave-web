@@ -43,3 +43,4 @@ storage/
 .env
 .env.local
 src/app/globals.compiled.css
+deploy/
