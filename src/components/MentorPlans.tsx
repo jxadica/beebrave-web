@@ -17,7 +17,6 @@ export function MentorPlans({ lang }: { lang: Locale }) {
   const [yearly, setYearly] = useState(true);
   return (
     <section id="plans" className="section relative scroll-mt-24 overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1/2 bg-dots mask-fade-b" />
       <div className="container-bb relative">
         <div className="reveal mx-auto max-w-3xl text-center">
           <Kicker>{t(P.eyebrow, lang)}</Kicker>
@@ -29,7 +28,6 @@ export function MentorPlans({ lang }: { lang: Locale }) {
               <button key={String(y)} type="button" onClick={() => setYearly(y)} aria-pressed={yearly === y}
                 className={`min-h-11 rounded-full px-5 text-sm font-bold transition ${yearly === y ? "bg-ink text-white shadow" : "text-ink/70 hover:text-ink"}`}>
                 {t(label, lang)}
-                {y && <span className={`ml-2 rounded-full px-2 py-0.5 text-[11px] ${yearly ? "bg-brand text-ink" : "bg-brand-soft text-brand-dark"}`}>{t(P.billing.save, lang)}</span>}
               </button>
             ))}
           </div>

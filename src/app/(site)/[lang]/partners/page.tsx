@@ -9,7 +9,7 @@ import { FaqList, CtaBand, JsonLd, faqJsonLd } from "@/components/sections";
 import { Img } from "@/components/Img";
 import { CountUp } from "@/components/home/CountUp";
 import { Spotlight } from "@/components/home/Spotlight";
-import { Kicker, Arrow, Bee } from "@/components/ui-bits";
+import { Kicker, Arrow } from "@/components/ui-bits";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -23,12 +23,10 @@ export default async function PartnersPage() {
     <>
       {/* ============================================================ HERO (partner orbit, no photo) */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute -left-[10%] -top-[30%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.34),transparent)]" />
             <div className="anim-drift-slow absolute -bottom-[35%] right-[5%] h-[80%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgb(234_88_12/.26),transparent)]" />
-            <div className="absolute inset-0 bg-grid opacity-60 mask-radial" />
-            <div className="absolute inset-0 bg-hive opacity-40 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
           <div className="container-bb relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
@@ -54,7 +52,6 @@ export default async function PartnersPage() {
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
               </div>
               <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-white px-5 py-3 text-ink shadow-[0_18px_40px_-16px_rgb(0_0_0/.6)] sm:left-8">
-                <span aria-hidden="true" className="grid h-11 w-11 place-items-center bg-brand petal-bl"><Bee className="h-7 w-7" /></span>
                 <div>
                   <p className="text-2xl font-extrabold leading-none"><CountUp value={`${partners.length}+`} /></p>
                   <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-600">{t(partnersPage.hero.count, lang)}</p>
@@ -67,7 +64,6 @@ export default async function PartnersPage() {
 
       {/* ============================================================ PARTNERS (white + dots) */}
       <section className="section relative overflow-hidden" id="list">
-        <div aria-hidden="true" className="absolute inset-0 bg-dots mask-radial opacity-70" />
         <div className="container-bb relative">
           <div className="reveal mx-auto max-w-3xl text-center">
             <Kicker>{t(partnersPage.list.eyebrow, lang)}</Kicker>
@@ -96,7 +92,6 @@ export default async function PartnersPage() {
 
       {/* ============================================================ BENEFITS (peach band) */}
       <section className="section relative overflow-hidden bg-brand-soft">
-        <div aria-hidden="true" className="absolute inset-0 bg-hive-ink" />
         <div aria-hidden="true" className="anim-float absolute -left-14 top-16 h-52 w-52 bg-brand/25 petal-br" />
         <div aria-hidden="true" className="anim-float absolute -right-10 bottom-10 h-44 w-44 border-[3px] border-brand/40 petal-tl" />
         <div className="container-bb relative">

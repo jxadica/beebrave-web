@@ -2,13 +2,13 @@ import type { L } from "@/lib/i18n";
 
 /** Mentor subscription plans (source: "BeBrave: mentorlar üçün tarif planları"). Features not built yet are intentionally left out. */
 export const mentorPlans = {
-  eyebrow: { az: "Mentorlar üçün planlar", en: "Plans for mentors" } as L,
-  title: { az: "Mentorluğunu öz tempinlə böyüt", en: "Grow your mentoring at your own pace" } as L,
+  eyebrow: { az: "Mentorlar üçün dashboard planları", en: "Dashboard plans for mentors" } as L,
+  title: { az: "BeBrave Dashboard planını seç", en: "Choose your BeBrave Dashboard plan" } as L,
   lead: {
-    az: "Mentor kimi müraciət et, komandamızla görüş və hesabını al. Pulsuz başla, qrupun böyüdükcə növbəti plana keç. Hər yeni mentora 14 gün Brave Pro pulsuz verilir, kart tələb olunmur.",
-    en: "Apply as a mentor, meet our team and get your account. Start free and move up as your group grows. Every new mentor gets 14 days of Brave Pro free, no card needed.",
+    az: "Bu planlar BeBrave Dashboard-dakı mentor hesabı üçündür: menteelərin sayı, tapşırıqlar, yol xəritələri və quizlər plandan asılıdır. Mentor kimi müraciət et, komandamızla görüş və hesabını al. Pulsuz başla, qrupun böyüdükcə növbəti plana keç. Hər yeni mentora 14 gün Brave Pro pulsuz verilir, kart tələb olunmur.",
+    en: "These plans are for your mentor account on the BeBrave Dashboard: your number of mentees, tasks, roadmaps and quizzes depends on the plan. Apply as a mentor, meet our team and get your account. Start free and move up as your group grows. Every new mentor gets 14 days of Brave Pro free, no card needed.",
   },
-  billing: { monthly: { az: "Aylıq", en: "Monthly" } as L, yearly: { az: "İllik", en: "Yearly" } as L, save: { az: "2–3 ay hədiyyə", en: "2–3 months free" } as L, label: { az: "Ödəniş dövrü", en: "Billing period" } as L },
+  billing: { monthly: { az: "Aylıq", en: "Monthly" } as L, yearly: { az: "İllik", en: "Yearly" } as L, label: { az: "Ödəniş dövrü", en: "Billing period" } as L },
   perMonth: { az: "/ay", en: "/mo" } as L,
   perYear: { az: "/il", en: "/yr" } as L,
   popular: { az: "Ən sərfəli", en: "Best value" } as L,
@@ -17,7 +17,7 @@ export const mentorPlans = {
   trial: { az: "Mentor kimi müraciət et", en: "Apply as a mentor" } as L,
   startFree: { az: "Mentor kimi müraciət et", en: "Apply as a mentor" } as L,
   trialNote: { az: "Müraciətdən sonra komandamız səninlə əlaqə saxlayır və hesab məlumatlarını təqdim edir. Kart tələb olunmur; sınaq bitəndə hesab avtomatik Pulsuz plana keçir.", en: "After you apply our team gets in touch and sends you your account details. No card required; when the trial ends your account moves to Free automatically." } as L,
-  compareTitle: { az: "Planların müqayisəsi", en: "Compare the plans" } as L,
+  compareTitle: { az: "Dashboard planlarının müqayisəsi", en: "Compare Dashboard plans" } as L,
   feature: { az: "İmkan", en: "Feature" } as L,
   everyTitle: { az: "Hər planda pulsuz", en: "Free on every plan" } as L,
   every: [

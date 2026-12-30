@@ -57,11 +57,9 @@ async function LegalBody({ params }: PageProps<"/[lang]/[legal]">) {
     <>
       {/* ============================================================ HERO (compact, dark) */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute -right-[10%] -top-[40%] h-[100%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.32),transparent)]" />
-            <div className="absolute inset-0 bg-grid opacity-60 mask-radial" />
-            <div className="absolute inset-0 bg-hive opacity-40 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
           <div className="container-bb relative py-12 md:py-16">
@@ -82,7 +80,6 @@ async function LegalBody({ params }: PageProps<"/[lang]/[legal]">) {
 
       {/* ============================================================ DOCUMENT (white + dots) */}
       <section className="section relative overflow-clip">
-        <div aria-hidden="true" className="absolute inset-0 bg-dots mask-radial opacity-70" />
         <div className="container-bb relative grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-12">
           {sections.length > 1 && (
             <aside className="lg:sticky lg:top-28 lg:self-start">

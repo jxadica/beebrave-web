@@ -9,12 +9,13 @@ import { home } from "@/content/pages";
 import { getFaqs, getFeaturedExperts, getPrograms, getReviews, getSettings } from "@/lib/content";
 import type { Expert, Program } from "@/lib/types";
 import { JsonLd, faqJsonLd, FaqList } from "@/components/sections";
-import { Kicker, Arrow, Petals, Bee } from "@/components/ui-bits";
+import { Kicker, Arrow, Petals } from "@/components/ui-bits";
 import { Img } from "@/components/Img";
 import { ApplicationForm } from "@/components/forms";
 import { applicationFormProps } from "@/lib/application-form";
 import { Spotlight } from "@/components/home/Spotlight";
 import { StatCard } from "@/components/home/StatCard";
+import { DashboardIntro } from "@/components/DashboardIntro";
 import { MentorshipTabs } from "@/components/home/MentorshipTabs";
 import { ReviewSlider } from "@/components/ReviewSlider";
 import { SocialIcon } from "@/components/SocialIcon";
@@ -42,12 +43,11 @@ export default async function HomePage() {
     <>
       {/* ============================================================ HERO */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           {/* generated background: aurora glows + honeycomb + cursor spotlight */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute -right-[10%] -top-[30%] h-[80%] w-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.45),transparent)]" />
             <div className="anim-drift-slow absolute -bottom-[35%] -left-[15%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(234_88_12/.30),transparent)]" />
-            <div className="absolute inset-0 bg-hive opacity-50 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
 
@@ -69,7 +69,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* photo mosaic that mirrors the logo (same as For Youth): four petals, equal gaps, centre bee */}
+            {/* photo mosaic that mirrors the logo (same as For Youth): four petals, equal gaps */}
             <div className="relative mx-auto aspect-square w-full max-w-[500px] lg:max-w-none">
               <div aria-hidden="true" className="absolute inset-6 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.35),transparent)] blur-2xl" />
               {[
@@ -83,9 +83,6 @@ export default async function HomePage() {
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
                 </div>
               ))}
-              <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-10 grid aspect-square w-[19%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand shadow-[0_0_0_6px_rgb(15_23_42),0_16px_36px_-10px_rgb(249_160_27/.6)]">
-                <span className="anim-float grid h-[68%] w-[68%] place-items-center rounded-full bg-white"><Bee className="h-[72%] w-[72%]" /></span>
-              </div>
             </div>
           </div>
         </Spotlight>
@@ -93,7 +90,6 @@ export default async function HomePage() {
 
       {/* ============================================================ STORY */}
       <section className="section relative overflow-hidden pt-10 md:pt-14">
-        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/2 bg-dots mask-fade-b" />
         <div className="container-bb relative grid items-center gap-14 lg:grid-cols-2 lg:items-stretch lg:gap-20">
           <div className="reveal relative order-2 mx-auto w-full max-w-[540px] lg:order-1 lg:h-full">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] rounded-tl-none lg:aspect-auto lg:h-full lg:min-h-[380px]">
@@ -124,7 +120,6 @@ export default async function HomePage() {
 
       {/* ============================================================ PROJECTS (bento) */}
       <section className="relative bg-cream py-16 md:py-24">
-        <div aria-hidden="true" className="absolute inset-0 bg-hive-ink mask-fade-b" />
         <div className="container-bb relative">
           <div className="reveal grid items-end gap-6 lg:grid-cols-2">
             <h2 className="text-3xl font-extrabold leading-[1.08] md:text-5xl">
@@ -152,10 +147,11 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <DashboardIntro lang={lang} url={settings.dashboardUrl} />
+
       {/* ============================================================ ROADMAP */}
       <section className="px-3 sm:px-4">
-        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white bg-grain md:py-24">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hive opacity-30 mask-radial" />
+        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white isolate md:py-24">
           <div aria-hidden="true" className="anim-drift absolute -right-40 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.25),transparent)]" />
           <div className="container-bb">
             <div className="reveal mx-auto max-w-3xl text-center">
@@ -184,7 +180,6 @@ export default async function HomePage() {
 
       {/* ============================================================ MENTORSHIP */}
       <section className="relative bg-cream py-16 md:py-24">
-        <div aria-hidden="true" className="absolute inset-0 bg-dots mask-fade-b opacity-70" />
         <div className="container-bb relative">
           <div className="reveal grid items-end gap-6 lg:grid-cols-2">
             <h2 className="text-3xl font-extrabold leading-[1.08] md:text-5xl">
@@ -223,7 +218,7 @@ export default async function HomePage() {
       {/* ============================================================ STATS */}
       {stats.length > 0 && (
         <section className="px-3 sm:px-4">
-          <div className="relative overflow-hidden rounded-[28px] bg-cocoa py-16 text-white bg-grain md:py-24">
+          <div className="relative overflow-hidden rounded-[28px] bg-cocoa py-16 text-white isolate md:py-24">
             <Petals />
             <div className="container-bb relative">
               <h2 className="reveal text-center text-[1.75rem] font-extrabold text-white md:text-4xl">{t(home.impact.title, lang)}</h2>
@@ -244,7 +239,6 @@ export default async function HomePage() {
       <section className="px-3 pb-12 sm:px-4 md:pb-16" id="contact">
         <div className="relative overflow-hidden rounded-[28px] bg-brand text-ink">
           {/* generated background: ink honeycomb */}
-          <div aria-hidden="true" className="absolute inset-0 bg-hive-ink opacity-60 mask-radial" />
           <div className="container-bb relative grid gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16">
             <div className="reveal">
               <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-brand">

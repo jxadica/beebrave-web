@@ -35,11 +35,9 @@ async function StoryDetail({ params }: PageProps<"/[lang]/stories/[slug]">) {
     <>
       {/* ============================================================ HERO (compact, dark) */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute -right-[10%] -top-[40%] h-[100%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.34),transparent)]" />
-            <div className="absolute inset-0 bg-grid opacity-60 mask-radial" />
-            <div className="absolute inset-0 bg-hive opacity-40 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
           <div className="container-bb relative max-w-4xl py-12 md:py-16">
@@ -60,7 +58,6 @@ async function StoryDetail({ params }: PageProps<"/[lang]/stories/[slug]">) {
 
       {/* ============================================================ ARTICLE (white + dots) */}
       <section className="section relative overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0 bg-dots mask-radial opacity-70" />
         <article className="container-bb relative max-w-3xl">
           {s.image && (
             <div className="relative aspect-[16/9] overflow-hidden rounded-[28px] rounded-tr-none bg-slate-100 shadow-[0_24px_60px_-28px_rgb(15_23_42/.5)]">

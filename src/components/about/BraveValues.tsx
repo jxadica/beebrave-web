@@ -62,7 +62,7 @@ export function BraveValues({ items, hint }: { items: Item[]; hint: string }) {
             aria-labelledby={`brave-t${i}`}
             hidden={i !== active}
             tabIndex={0}
-            className="anim-rise relative overflow-hidden rounded-[28px] bg-ink p-7 text-white bg-grain md:p-10"
+            className="anim-rise relative overflow-hidden rounded-[28px] bg-ink p-7 text-white isolate md:p-10"
           >
             <div aria-hidden="true" className="absolute -right-10 -top-14 h-52 w-52 bg-brand/90 petal-bl anim-float" />
             <p aria-hidden="true" className="text-outline pointer-events-none absolute bottom-[-1.5rem] right-6 text-[9rem] font-extrabold leading-none text-white/10 md:text-[12rem]">{it.title[0]}</p>

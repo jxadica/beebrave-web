@@ -8,7 +8,7 @@ import { getFaqs, getSettings, getTeam } from "@/lib/content";
 import { FaqList, CtaBand, JsonLd, faqJsonLd } from "@/components/sections";
 import { Spotlight } from "@/components/home/Spotlight";
 import { StatTile } from "@/components/about/StatTile";
-import { Kicker, Arrow, Bee, IconUsers, IconRocket, IconCompass } from "@/components/ui-bits";
+import { Kicker, Arrow, IconUsers, IconRocket, IconCompass } from "@/components/ui-bits";
 import { BraveValues } from "@/components/about/BraveValues";
 import { Img } from "@/components/Img";
 
@@ -30,12 +30,10 @@ export default async function AboutPage() {
     <>
       {/* ============================================================ HERO */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute left-1/2 top-[-30%] h-[90%] w-[70%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.38),transparent)]" />
             <div className="anim-drift-slow absolute -bottom-[40%] -right-[10%] h-[80%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgb(234_88_12/.28),transparent)]" />
-            <div className="absolute inset-0 bg-grid opacity-60 mask-radial" />
-            <div className="absolute inset-0 bg-hive opacity-30 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
           <div className="container-bb relative pt-14 text-center md:pt-20 lg:pt-24">
@@ -74,12 +72,10 @@ export default async function AboutPage() {
       {/* ============================================================ STATS */}
       {stats.length > 0 && (
         <section className="relative overflow-hidden bg-brand-soft py-14 md:py-20">
-          <div aria-hidden="true" className="absolute inset-0 bg-hive-ink mask-radial" />
           <div aria-hidden="true" className="anim-float absolute -left-10 top-10 h-40 w-40 bg-brand/15 petal-br" />
           <div aria-hidden="true" className="anim-float absolute -right-8 bottom-4 h-44 w-44 border-[3px] border-brand/30 petal-tl" />
           <div className="container-bb relative">
-            <div className="reveal mb-8 flex items-center justify-center gap-3 md:mb-10">
-              <Bee className="h-10 w-10" />
+            <div className="reveal mb-8 flex justify-center md:mb-10">
               <h2 className="text-center text-[1.5rem] font-extrabold md:text-4xl"><span className="mark-brand">{t(home.impact.title, lang)}</span></h2>
             </div>
             <div className={`grid gap-4 sm:gap-6 ${stats.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
@@ -95,7 +91,6 @@ export default async function AboutPage() {
 
       {/* ============================================================ STORY */}
       <section id="story" className="section relative scroll-mt-24 overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0 bg-hive-ink mask-radial opacity-70" />
         <div aria-hidden="true" className="absolute -right-24 top-10 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.16),transparent)]" />
         <div className="container-bb relative grid items-center gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           <div className="reveal relative mx-auto w-full max-w-[560px] pb-10 pr-6 sm:pr-10">
@@ -107,9 +102,6 @@ export default async function AboutPage() {
               <Img src={`${U}/image-3.webp`} alt="" fill sizes="230px" className="object-cover" />
             </div>
             <div aria-hidden="true" className="absolute -left-5 -top-5 h-20 w-20 bg-brand petal-br" />
-            <div aria-hidden="true" className="anim-float absolute -left-4 bottom-24 hidden h-16 w-16 place-items-center rounded-full bg-white shadow-xl sm:grid">
-              <Bee className="h-10 w-10" />
-            </div>
           </div>
           <div className="reveal">
             <Kicker>{t(about.storyEyebrow, lang)}</Kicker>
@@ -117,8 +109,7 @@ export default async function AboutPage() {
             <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
               {about.story.paragraphs.slice(0, 2).map((p, i) => <p key={i}>{t(p, lang)}</p>)}
             </div>
-            <blockquote className="relative my-8 overflow-hidden rounded-3xl bg-ink p-6 text-white bg-grain md:p-8">
-              <div aria-hidden="true" className="absolute inset-0 bg-hive opacity-30 mask-radial" />
+            <blockquote className="relative my-8 overflow-hidden rounded-3xl bg-ink p-6 text-white isolate md:p-8">
               <span aria-hidden="true" className="absolute -right-3 -top-8 select-none text-[9rem] font-extrabold leading-none text-brand/30">“</span>
               <p className="relative text-xl font-extrabold leading-snug md:text-2xl">{t(about.quote, lang)}</p>
             </blockquote>
@@ -131,9 +122,7 @@ export default async function AboutPage() {
 
       {/* ============================================================ WHAT WE DO */}
       <section className="px-3 sm:px-4">
-        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white bg-grain md:py-24">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid opacity-50 mask-radial" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hive opacity-25 mask-radial" />
+        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white isolate md:py-24">
           <div aria-hidden="true" className="anim-drift absolute -left-40 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.22),transparent)]" />
           <div aria-hidden="true" className="anim-drift-slow absolute -right-32 bottom-0 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgb(234_88_12/.2),transparent)]" />
           <div className="container-bb">
@@ -159,7 +148,6 @@ export default async function AboutPage() {
 
       {/* ============================================================ BRAVE */}
       <section className="section relative overflow-hidden bg-slate-200/70">
-        <div aria-hidden="true" className="absolute inset-0 bg-hive-ink mask-radial" />
         <div aria-hidden="true" className="absolute -left-24 top-1/3 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.18),transparent)]" />
         <div aria-hidden="true" className="anim-float absolute -right-10 top-16 h-40 w-40 border-[3px] border-brand/40 petal-tl" />
         <div className="container-bb relative">
@@ -177,8 +165,6 @@ export default async function AboutPage() {
       {/* ============================================================ TEAM */}
       {team.length > 0 && (
         <section className="section relative overflow-hidden bg-brand-soft">
-          <div aria-hidden="true" className="absolute inset-0 bg-grid-ink mask-radial" />
-          <div aria-hidden="true" className="absolute inset-0 bg-hive-ink opacity-80" />
           <div aria-hidden="true" className="anim-float absolute -left-16 top-24 h-56 w-56 bg-brand/25 petal-br" />
           <div className="container-bb relative">
             <div className="reveal text-center">

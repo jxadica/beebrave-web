@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Img } from "./Img";
 import { GallerySlider } from "./GallerySlider";
 import { t, type L, type Locale, ui, href } from "@/lib/i18n";
-import { Kicker, Arrow, Bee, IconUsers, IconClock, IconSpark } from "./ui-bits";
+import { Kicker, Arrow, IconUsers, IconClock, IconSpark } from "./ui-bits";
 import { home } from "@/content/pages";
 import type { Faq, Review, Program, Expert, Stat, GalleryImage } from "@/lib/types";
 
@@ -130,8 +130,6 @@ export function FaqList({ faqs, lang, title }: { faqs: Faq[]; lang: Locale; titl
   if (!faqs.length) return null;
   return (
     <section className="section relative mx-3 my-4 overflow-hidden rounded-[28px] bg-slate-200/70 sm:mx-4 sm:my-6">
-      <div aria-hidden="true" className="absolute inset-0 bg-hive-ink mask-radial" />
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1/3 bg-dots mask-fade-b opacity-70" />
       <div aria-hidden="true" className="absolute -right-20 top-10 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.16),transparent)]" />
       <div className="container-bb relative grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <div className="reveal lg:sticky lg:top-28 lg:self-start">
@@ -289,10 +287,8 @@ export function CtaBand({ title, text, actions }: { title: string; text?: string
     <section className="section">
       <div className="container-bb">
         <div className="relative overflow-hidden rounded-[28px] bg-brand px-6 py-14 text-center md:px-12 md:py-20">
-          <div aria-hidden="true" className="absolute inset-0 bg-hive-ink opacity-80 mask-radial" />
           <div aria-hidden="true" className="anim-float absolute -left-10 -top-10 h-40 w-40 bg-ink/10 petal-br" />
           <div aria-hidden="true" className="anim-float absolute -bottom-12 -right-8 h-48 w-48 border-[3px] border-ink/20 petal-tl" />
-          <Bee className="anim-float absolute bottom-6 left-6 hidden h-12 w-12 sm:block" />
           <h2 className="relative mx-auto max-w-3xl text-3xl font-extrabold md:text-5xl">{title}</h2>
           {text && <p className="relative mx-auto mt-4 max-w-2xl text-ink/80">{text}</p>}
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">{actions}</div>

@@ -97,43 +97,7 @@
   border-radius: 50% 50% 50% 0;
 }
 
-/* Film grain (SVG turbulence, ~400 bytes, no image request). */
-@utility bg-grain {
-  position: relative;
-  isolation: isolate;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.18;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-}
 
-/* Honeycomb line pattern. Color via currentColor-like stroke param. */
-@utility bg-hive {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64v33M0 16 28 0l28 16' fill='none' stroke='%23f9a01b' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 56px 97px;
-}
-@utility bg-hive-ink {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64v33M0 16 28 0l28 16' fill='none' stroke='%230f172a' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 56px 97px;
-}
-/* Dot grid */
-@utility bg-dots {
-  background-image: radial-gradient(rgb(15 23 42 / 0.12) 1px, transparent 1.5px);
-  background-size: 22px 22px;
-}
-/* Fade a pattern out toward the edges */
-@utility mask-radial {
-  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
-}
-@utility mask-fade-b {
-  mask-image: linear-gradient(to bottom, #000 30%, transparent);
-}
 
 /* Highlighter accent: readable on white (orange text on white fails contrast). */
 @utility mark-brand {
@@ -203,10 +167,6 @@
   92% { opacity: 1; }
   100% { transform: translate3d(108vw, 8px, 0) rotate(6deg); opacity: 0; }
 }
-@keyframes bb-wing {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(.45); }
-}
 @keyframes bb-scan {
   0% { transform: translateY(-110%); }
   100% { transform: translateY(110%); }
@@ -242,7 +202,6 @@
   .anim-float { animation: bb-float 6s ease-in-out infinite; }
   .anim-fly { animation: bb-fly 22s linear infinite; animation-delay: var(--d, 0s); }
   .anim-scan { animation: bb-scan 3.2s linear infinite; }
-  .bee-wing { transform-box: fill-box; transform-origin: center bottom; animation: bb-wing .18s ease-in-out infinite; }
   .anim-spin { animation: bb-spin 22s linear infinite; }
   .anim-rise { animation: bb-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
   .marquee-track { animation: bb-marquee 40s linear infinite; }
@@ -270,16 +229,3 @@
   }
 }
 
-/* Fine tech grid (squares) for HUD-style panels */
-@utility bg-grid {
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-@utility bg-grid-ink {
-  background-image:
-    linear-gradient(rgb(15 23 42 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(15 23 42 / 0.06) 1px, transparent 1px);
-  background-size: 36px 36px;
-}

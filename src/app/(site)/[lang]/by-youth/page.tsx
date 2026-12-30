@@ -10,7 +10,7 @@ import { ReviewSlider } from "@/components/ReviewSlider";
 import { CountUp } from "@/components/home/CountUp";
 import { Img } from "@/components/Img";
 import { Spotlight } from "@/components/home/Spotlight";
-import { Kicker, Arrow, Bee } from "@/components/ui-bits";
+import { Kicker, Arrow } from "@/components/ui-bits";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -35,12 +35,10 @@ export default async function ByYouthPage() {
     <>
       {/* ============================================================ HERO */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute -right-[10%] -top-[30%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.38),transparent)]" />
             <div className="anim-drift-slow absolute -bottom-[35%] -left-[10%] h-[80%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgb(234_88_12/.28),transparent)]" />
-            <div className="absolute inset-0 bg-grid opacity-60 mask-radial" />
-            <div className="absolute inset-0 bg-hive opacity-40 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
           <div className="container-bb relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
@@ -58,7 +56,7 @@ export default async function ByYouthPage() {
               </div>
             </div>
 
-            {/* image-free visual: stats as logo-style petals around the bee */}
+            {/* stats and a photo as logo-style petals */}
             <div className="relative mx-auto aspect-square w-full max-w-[460px] lg:max-w-none">
               <div aria-hidden="true" className="absolute inset-6 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.32),transparent)] blur-2xl" />
               {stats.map((st, i) => {
@@ -70,8 +68,8 @@ export default async function ByYouthPage() {
                   </div>
                 );
               })}
-              <div className="absolute left-[51.5%] top-[51.5%] grid h-[48.5%] w-[48.5%] place-items-center petal-tl bg-brand-soft">
-                <Bee className="anim-float h-[52%] w-[52%]" />
+              <div className="group absolute left-[51.5%] top-[51.5%] h-[48.5%] w-[48.5%] overflow-hidden bg-brand-soft petal-tl">
+                <Img src={byYouth.hero.image} alt="" fill priority sizes="(min-width:1024px) 250px, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
               </div>
             </div>
           </div>
@@ -81,7 +79,6 @@ export default async function ByYouthPage() {
       {/* ============================================================ REVIEWS (peach band) */}
       {reviews.length > 0 && (
         <section className="section relative overflow-hidden bg-brand-soft">
-          <div aria-hidden="true" className="absolute inset-0 bg-hive-ink" />
           <div aria-hidden="true" className="anim-float absolute -left-14 top-16 h-52 w-52 bg-brand/25 petal-br" />
           <div aria-hidden="true" className="anim-float absolute -right-10 bottom-10 h-44 w-44 border-[3px] border-brand/40 petal-tl" />
           <div className="container-bb relative">
@@ -97,7 +94,6 @@ export default async function ByYouthPage() {
       {/* ============================================================ STORIES (white + dots) */}
       {stories.length > 0 && (
         <section className="section relative overflow-hidden">
-          <div aria-hidden="true" className="absolute inset-0 bg-dots mask-radial opacity-70" />
           <div className="container-bb relative">
             <div className="reveal text-center">
               <Kicker>{t(byYouth.storiesEyebrow, lang)}</Kicker>
@@ -121,9 +117,7 @@ export default async function ByYouthPage() {
 
       {/* ============================================================ IMPACT (dark card) */}
       <section className="px-3 sm:px-4">
-        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white bg-grain md:py-24">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid opacity-50 mask-radial" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hive opacity-25 mask-radial" />
+        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white isolate md:py-24">
           <div aria-hidden="true" className="anim-drift absolute -left-40 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.22),transparent)]" />
           <div className="container-bb">
             <div className="reveal mx-auto max-w-3xl text-center">
@@ -150,7 +144,6 @@ export default async function ByYouthPage() {
       {/* ============================================================ GALLERY */}
       {gallery.length > 0 && (
         <section className={`section relative overflow-hidden ${galleryTone}`}>
-          {galleryTone && <div aria-hidden="true" className="absolute inset-0 bg-hive-ink opacity-70" />}
           <div className="container-bb relative">
             <div className="reveal text-center">
               <Kicker>{t(byYouth.gallery.eyebrow, lang)}</Kicker>

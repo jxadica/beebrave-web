@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/admin/auth";
 import { loginAction } from "../actions";
 import { btn, input } from "@/lib/admin/ui";
-import { Bee } from "@/components/ui-bits";
 
 export const instant = false;
 
@@ -13,7 +12,6 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-soft via-white to-slate-100 p-4">
       <form action={loginAction} className="w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-7 shadow-xl sm:p-9">
         <div className="mb-6 flex items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-2xl bg-brand-soft"><Bee className="size-7 text-brand-dark" /></span>
           <div><p className="text-lg font-extrabold leading-tight">BeBrave admin</p><p className="text-xs text-slate-500">Sign in to manage the website</p></div>
         </div>
         {e && (

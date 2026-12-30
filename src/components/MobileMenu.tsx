@@ -44,9 +44,8 @@ export function MobileMenu({
       <div
         id="mobile-nav"
         hidden={!open}
-        className="fixed inset-x-3 bottom-3 top-[84px] z-40 overflow-y-auto rounded-[28px] bg-ink p-5 text-white shadow-2xl bg-grain sm:inset-x-4 sm:p-8"
+        className="fixed inset-x-3 bottom-3 top-[84px] z-40 overflow-y-auto rounded-[28px] bg-ink p-5 text-white shadow-2xl isolate sm:inset-x-4 sm:p-8"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-hive opacity-30 mask-radial" />
         <nav aria-label="Mobile" className="relative">
           <ul className="divide-y divide-white/10">
             {links.map((l, i) => {

@@ -10,7 +10,7 @@ import { expertsPage, withYouth } from "@/content/pages";
 import { getAllExperts, getExpert, getSettings } from "@/lib/content";
 import { JsonLd, ExpertCard, CtaBand } from "@/components/sections";
 import { Spotlight } from "@/components/home/Spotlight";
-import { Kicker, Arrow, Bee } from "@/components/ui-bits";
+import { Kicker, Arrow } from "@/components/ui-bits";
 import { Img } from "@/components/Img";
 
 /**
@@ -47,12 +47,10 @@ async function ExpertProfile({ params }: PageProps<"/[lang]/experts/[slug]">) {
     <>
       {/* ============================================================ HERO (dark, same template for every expert) */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute -right-[10%] -top-[30%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.36),transparent)]" />
             <div className="anim-drift-slow absolute -bottom-[35%] -left-[5%] h-[80%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgb(234_88_12/.26),transparent)]" />
-            <div className="absolute inset-0 bg-grid opacity-60 mask-radial" />
-            <div className="absolute inset-0 bg-hive opacity-40 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
           <div className="container-bb relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
@@ -76,7 +74,6 @@ async function ExpertProfile({ params }: PageProps<"/[lang]/experts/[slug]">) {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] rounded-br-none bg-ink-2">
                 <Img src={e.photo} alt={e.name} fill priority sizes="(min-width:1024px) 400px, 340px" className="object-cover object-top" fallbackLabel={e.name} />
               </div>
-              <div aria-hidden="true" className="anim-float absolute -left-3 bottom-8 grid h-16 w-16 place-items-center rounded-full bg-white shadow-xl"><Bee className="h-10 w-10" /></div>
             </div>
           </div>
         </Spotlight>
@@ -84,7 +81,6 @@ async function ExpertProfile({ params }: PageProps<"/[lang]/experts/[slug]">) {
 
       {/* ============================================================ ABOUT + VERIFICATION (white + dots) */}
       <section className="section relative overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0 bg-dots mask-radial opacity-70" />
         <div className="container-bb relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
           {e.bio && (
             <div className="reveal">
@@ -116,7 +112,6 @@ async function ExpertProfile({ params }: PageProps<"/[lang]/experts/[slug]">) {
       {/* ============================================================ OTHER EXPERTS (peach band) */}
       {others.length > 0 && (
         <section className="section relative overflow-hidden bg-brand-soft">
-          <div aria-hidden="true" className="absolute inset-0 bg-hive-ink" />
           <div aria-hidden="true" className="anim-float absolute -right-14 top-12 h-48 w-48 bg-brand/25 petal-bl" />
           <div className="container-bb relative">
             <div className="reveal flex flex-wrap items-end justify-between gap-6">

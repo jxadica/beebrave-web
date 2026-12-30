@@ -3,13 +3,14 @@ import { getLang } from "@/lib/lang";
 import { t } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { joinUs } from "@/content/pages";
-import { getReviews } from "@/lib/content";
+import { getReviews, getSettings } from "@/lib/content";
+import { DashboardIntro } from "@/components/DashboardIntro";
 import { MentorPlans } from "@/components/MentorPlans";
 import { ReviewSlider } from "@/components/ReviewSlider";
 import { ApplicationForm } from "@/components/forms";
 import { applicationFormProps } from "@/lib/application-form";
 import { Spotlight } from "@/components/home/Spotlight";
-import { Kicker, Bee } from "@/components/ui-bits";
+import { Kicker } from "@/components/ui-bits";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -18,17 +19,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function JoinUsPage() {
   const lang = await getLang();
-  const reviews = await getReviews("join-us");
+  const [reviews, settings] = await Promise.all([getReviews("join-us"), getSettings()]);
   return (
     <>
       {/* ============================================================ HERO + FORM (dark) */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute -left-[10%] -top-[30%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.34),transparent)]" />
             <div className="anim-drift-slow absolute -bottom-[35%] right-[5%] h-[80%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgb(234_88_12/.26),transparent)]" />
-            <div className="absolute inset-0 bg-grid opacity-60 mask-radial" />
-            <div className="absolute inset-0 bg-hive opacity-40 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
           <div className="container-bb relative grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:py-24">
@@ -44,8 +43,7 @@ export default async function JoinUsPage() {
             <div className="anim-rise relative" style={{ ["--d" as string]: ".24s" }} id="apply">
               <div aria-hidden="true" className="absolute -inset-3 -z-10 rounded-[36px] bg-[radial-gradient(closest-side,rgb(249_160_27/.35),transparent)] blur-2xl" />
               <div className="relative rounded-[28px] bg-white p-6 text-ink shadow-[0_30px_70px_-30px_rgb(0_0_0/.7)] md:p-8">
-                <div aria-hidden="true" className="absolute -right-3 -top-4 grid h-14 w-14 place-items-center bg-brand petal-bl shadow-lg"><Bee className="h-8 w-8" /></div>
-                <h2 className="mb-6 pr-12 text-2xl">{t(joinUs.form.title, lang)}</h2>
+                <h2 className="mb-6 text-2xl">{t(joinUs.form.title, lang)}</h2>
                 <ApplicationForm {...applicationFormProps(lang)} />
               </div>
             </div>
@@ -55,7 +53,6 @@ export default async function JoinUsPage() {
 
       {/* ============================================================ AUDIENCE (white + dots) */}
       <section className="section relative overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0 bg-dots mask-radial opacity-70" />
         <div className="container-bb relative">
           <div className="reveal mx-auto max-w-3xl text-center">
             <Kicker>{t(joinUs.audience.eyebrow, lang)}</Kicker>
@@ -78,7 +75,6 @@ export default async function JoinUsPage() {
 
       {/* ============================================================ WHY (peach band) */}
       <section className="section relative overflow-hidden bg-brand-soft">
-        <div aria-hidden="true" className="absolute inset-0 bg-hive-ink" />
         <div aria-hidden="true" className="anim-float absolute -left-14 top-16 h-52 w-52 bg-brand/25 petal-br" />
         <div aria-hidden="true" className="anim-float absolute -right-10 bottom-10 h-44 w-44 border-[3px] border-brand/40 petal-tl" />
         <div className="container-bb relative">
@@ -103,6 +99,8 @@ export default async function JoinUsPage() {
           </ul>
         </div>
       </section>
+
+      <DashboardIntro lang={lang} url={settings.dashboardUrl} className="bg-cream" />
 
       {/* ============================================================ MENTOR PLANS (white + dots) */}
       <MentorPlans lang={lang} />

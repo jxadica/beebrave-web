@@ -62,11 +62,10 @@ export function MentorshipTabs({ items, cta, label }: { items: Item[]; cta: { hr
           aria-labelledby={`${id}-t${i}`}
           hidden={i !== active}
           tabIndex={0}
-          className="relative overflow-hidden rounded-[28px] bg-ink p-8 text-white bg-grain md:p-12"
+          className="relative overflow-hidden rounded-[28px] bg-ink p-8 text-white isolate md:p-12"
         >
           <div aria-hidden="true" className="absolute -right-16 -top-16 h-64 w-64 bg-brand/90 petal-bl anim-float" />
           <div aria-hidden="true" className="absolute -bottom-10 right-24 h-28 w-28 border-2 border-white/15 petal-tr" />
-          <div aria-hidden="true" className="absolute inset-0 bg-hive opacity-40 mask-radial" />
           <div className="relative anim-rise">
             <p aria-hidden="true" className="text-outline text-6xl font-extrabold leading-none text-white/40 md:text-7xl">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-5 max-w-md text-xl text-white md:text-2xl">{it.title}</h3>

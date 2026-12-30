@@ -9,7 +9,7 @@ import { ActiveProgramCard, Gallery, FaqList, CtaBand, JsonLd, faqJsonLd } from 
 import { Img } from "@/components/Img";
 import { Spotlight } from "@/components/home/Spotlight";
 import { RoadmapSteps } from "@/components/home/RoadmapSteps";
-import { Kicker, Arrow, Bee } from "@/components/ui-bits";
+import { Kicker, Arrow } from "@/components/ui-bits";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -35,12 +35,10 @@ export default async function ForYouthPage() {
     <>
       {/* ============================================================ HERO */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute -left-[10%] -top-[30%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.36),transparent)]" />
             <div className="anim-drift-slow absolute -bottom-[35%] right-[-10%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(234_88_12/.3),transparent)]" />
-            <div className="absolute inset-0 bg-grid opacity-60 mask-radial" />
-            <div className="absolute inset-0 bg-hive opacity-40 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
           <div className="container-bb relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
@@ -58,7 +56,7 @@ export default async function ForYouthPage() {
               </div>
             </div>
 
-            {/* photo mosaic that mirrors the logo: four petals of different sizes, equal 3% gaps, sharp corners pointing at the centre bee */}
+            {/* photo mosaic that mirrors the logo: four petals of different sizes, equal 3% gaps, sharp corners pointing at the centre */}
             <div className="relative mx-auto aspect-square w-full max-w-[500px] lg:max-w-none">
               <div aria-hidden="true" className="absolute inset-6 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.35),transparent)] blur-2xl" />
               {[
@@ -72,9 +70,6 @@ export default async function ForYouthPage() {
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
                 </div>
               ))}
-              <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-10 grid aspect-square w-[19%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand shadow-[0_0_0_6px_rgb(15_23_42),0_16px_36px_-10px_rgb(249_160_27/.6)]">
-                <span className="anim-float grid h-[68%] w-[68%] place-items-center rounded-full bg-white"><Bee className="h-[72%] w-[72%]" /></span>
-              </div>
             </div>
           </div>
         </Spotlight>
@@ -82,7 +77,6 @@ export default async function ForYouthPage() {
 
       {/* ============================================================ OFFERS (white + dots) */}
       <section className="section relative overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0 bg-dots mask-radial opacity-70" />
         <div aria-hidden="true" className="absolute -left-24 top-1/3 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.14),transparent)]" />
         <div className="container-bb relative">
           <div className="reveal mx-auto max-w-3xl text-center">
@@ -110,9 +104,7 @@ export default async function ForYouthPage() {
 
       {/* ============================================================ ROADMAP (dark card, same as home) */}
       <section className="px-3 sm:px-4">
-        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white bg-grain md:py-24">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid opacity-50 mask-radial" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hive opacity-30 mask-radial" />
+        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white isolate md:py-24">
           <div aria-hidden="true" className="anim-drift absolute -right-40 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.25),transparent)]" />
           <div className="container-bb">
             <div className="reveal mx-auto max-w-3xl text-center">
@@ -127,7 +119,6 @@ export default async function ForYouthPage() {
       {/* ============================================================ ACTIVE PROGRAMS (peach band) */}
       {active.length > 0 && (
         <section id="programs" className="section relative scroll-mt-24 overflow-hidden bg-brand-soft">
-          <div aria-hidden="true" className="absolute inset-0 bg-hive-ink" />
           <div aria-hidden="true" className="anim-float absolute -left-16 top-20 h-56 w-56 bg-brand/25 petal-br" />
           <div aria-hidden="true" className="anim-float absolute -right-10 bottom-10 h-48 w-48 border-[3px] border-brand/40 petal-tl" />
           <div className="container-bb relative">

@@ -7,10 +7,11 @@ import { withYouth } from "@/content/pages";
 import { getFaqs, getFeaturedExperts, getGallery, getSettings } from "@/lib/content";
 import { ExpertCard, Gallery, FaqList, CtaBand, JsonLd, faqJsonLd } from "@/components/sections";
 import { Img } from "@/components/Img";
+import { DashboardIntro } from "@/components/DashboardIntro";
 import { MentorPlans } from "@/components/MentorPlans";
 import { Spotlight } from "@/components/home/Spotlight";
 import { RoadmapSteps } from "@/components/home/RoadmapSteps";
-import { Kicker, Arrow, Bee } from "@/components/ui-bits";
+import { Kicker, Arrow } from "@/components/ui-bits";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -24,12 +25,10 @@ export default async function WithYouthPage() {
     <>
       {/* ============================================================ HERO (round photo + orbit rings) */}
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white bg-grain">
+        <Spotlight className="relative overflow-hidden rounded-[28px] bg-ink text-white isolate">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="anim-drift absolute -left-[10%] -top-[30%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.34),transparent)]" />
             <div className="anim-drift-slow absolute -bottom-[35%] right-[5%] h-[80%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgb(234_88_12/.26),transparent)]" />
-            <div className="absolute inset-0 bg-grid opacity-60 mask-radial" />
-            <div className="absolute inset-0 bg-hive opacity-40 mask-radial" />
             <div className="spotlight absolute inset-0" />
           </div>
           <div className="container-bb relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
@@ -54,9 +53,6 @@ export default async function WithYouthPage() {
                 <Img src={withYouth.hero.image} alt="" fill priority sizes="(min-width:1024px) 400px, 80vw" className="object-cover" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
               </div>
-              <div aria-hidden="true" className="anim-float absolute right-[4%] top-[10%] grid h-[18%] w-[18%] place-items-center bg-brand petal-bl shadow-xl">
-                <Bee className="h-[60%] w-[60%]" />
-              </div>
               <div aria-hidden="true" className="anim-drift absolute bottom-[8%] left-[2%] grid h-[15%] w-[15%] place-items-center bg-white petal-tr shadow-xl">
                 <svg viewBox="0 0 24 24" className="h-[55%] w-[55%] text-brand-dark" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               </div>
@@ -68,7 +64,6 @@ export default async function WithYouthPage() {
 
       {/* ============================================================ POOL (white + dots) */}
       <section className="section relative overflow-hidden" id="pool">
-        <div aria-hidden="true" className="absolute inset-0 bg-dots mask-radial opacity-70" />
         <div className="container-bb relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div className="reveal">
             <Kicker>{t(withYouth.pool.eyebrow, lang)}</Kicker>
@@ -91,18 +86,13 @@ export default async function WithYouthPage() {
             <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] bg-slate-100 shadow-[0_24px_60px_-28px_rgb(15_23_42/.5)]">
               <Img src={withYouth.pool.image} alt="" fill sizes="(min-width:1024px) 560px, 90vw" className="object-cover" />
             </div>
-            <div aria-hidden="true" className="absolute -right-3 -top-3 grid h-16 w-16 place-items-center bg-brand petal-bl shadow-lg sm:h-20 sm:w-20">
-              <Bee className="h-9 w-9 sm:h-11 sm:w-11" />
-            </div>
           </div>
         </div>
       </section>
 
       {/* ============================================================ JOURNEY (dark card) */}
       <section className="px-3 sm:px-4">
-        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white bg-grain md:py-24">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid opacity-50 mask-radial" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hive opacity-30 mask-radial" />
+        <div className="relative overflow-hidden rounded-[28px] bg-ink py-16 text-white isolate md:py-24">
           <div aria-hidden="true" className="anim-drift absolute -right-40 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,rgb(249_160_27/.25),transparent)]" />
           <div className="container-bb">
             <div className="reveal mx-auto max-w-3xl text-center">
@@ -117,7 +107,6 @@ export default async function WithYouthPage() {
       {/* ============================================================ EXPERTS (peach band) */}
       {experts.length > 0 && (
         <section className="section relative overflow-hidden bg-brand-soft">
-          <div aria-hidden="true" className="absolute inset-0 bg-hive-ink" />
           <div aria-hidden="true" className="anim-float absolute -right-14 top-12 h-48 w-48 bg-brand/25 petal-bl" />
           <div className="container-bb relative">
             <div className="reveal flex flex-wrap items-end justify-between gap-6">
@@ -135,6 +124,8 @@ export default async function WithYouthPage() {
         </section>
       )}
 
+      <DashboardIntro lang={lang} url={settings.dashboardUrl} className="bg-cream" />
+
       {/* ============================================================ MENTOR PLANS (white + dots) */}
       <MentorPlans lang={lang} />
 
@@ -149,8 +140,6 @@ export default async function WithYouthPage() {
 
       {/* ============================================================ WORKING GROUPS (cool band) */}
       <section className="section relative overflow-hidden bg-slate-200/70">
-        <div aria-hidden="true" className="absolute inset-0 bg-grid-ink mask-radial" />
-        <div aria-hidden="true" className="absolute inset-0 bg-hive-ink opacity-70" />
         <div className="container-bb relative">
           <div className="reveal mx-auto max-w-3xl text-center">
             <Kicker>{t(withYouth.groups.eyebrow, lang)}</Kicker>

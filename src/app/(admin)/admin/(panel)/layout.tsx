@@ -5,7 +5,6 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { requireDb, schema as s } from "@/lib/db";
 import { RESOURCES } from "@/lib/admin/resources";
 import { logoutAction } from "../actions";
-import { Bee } from "@/components/ui-bits";
 
 export const instant = false;
 
@@ -23,7 +22,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
       <aside className="border-b border-slate-200 bg-white lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between gap-3 p-4 lg:p-5">
           <Link href="/admin/" className="flex items-center gap-2.5 font-extrabold">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-brand-soft"><Bee className="size-6 text-brand-dark" /></span>BeBrave admin
+            BeBrave admin
           </Link>
           <a href="/" target="_blank" rel="noreferrer" className="text-xs font-bold text-slate-500 hover:text-ink lg:hidden">Website ↗</a>
         </div>
